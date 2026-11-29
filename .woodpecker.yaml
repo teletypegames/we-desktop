@@ -2,3 +2,6 @@
 # (version → linux → windows → upload → publish). Preview it with:
 #   curl "https://teletypegames.org/build/config?platform=electron"
 platform: electron
+entry: tsc
+typecheck: tsc
+lint: eslint
