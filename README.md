@@ -362,7 +362,7 @@ the teletypegames.org catalog like any other title, in the `app` category.
 | `version` | `ci-tools` | the version from `package.json`; a tag must match it |
 | `linux` | `build/electron-builder` (`electronuserland/builder:22-wine`) | `npm ci`, `npm run check` (type-check, lint, the smoke test, the store lifecycle test), `npm run build`, the AppImage |
 | `windows` | the same, through Wine | the NSIS installer |
-| `upload`, `publish` | `ci-tools` | `we-desktop-<version>-linux-x64.zip`, `…-win-x64.zip` and `metadata.json` into the catalog |
+| `upload`, `publish` | `ci-tools` | `we-desktop-<version>-linux-x64.zip`, `…-win-x64.zip` and `we.metadata.json` into the catalog |
 
 A release, then:
 
