@@ -1,4 +1,4 @@
-import type { RegistryStoreDto } from './RegistryStoreDto'
+import type { RegistryStoreDto } from '@/shared/contracts/dto/RegistryStoreDto'
 
 /**
  * The registry lookup, failure included.

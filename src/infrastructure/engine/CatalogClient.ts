@@ -1,13 +1,13 @@
-import type { StoreConfiguration } from '../../domain/models/StoreConfiguration'
+import type { StoreConfiguration } from '@/domain/models/StoreConfiguration'
 import {
   WARP_ENGINE_VERSION_HEADER, describeWarpEngineVersion, readWarpEngineVersion,
   type WarpEngineVersion
-} from '../../domain/models/WarpEngineVersion'
-import { describeError } from '../../domain/errors/DescribeError'
-import type { StoreFileSystem } from '../files/StoreFileSystem'
-import { StoreHttpClient } from '../http/StoreHttpClient'
-import { asRecord, readNumber, type JsonRecord } from '../json/JsonRecord'
-import type { CatalogPageProgress } from '../../domain/models/CatalogPage'
+} from '@/domain/models/WarpEngineVersion'
+import { describeError } from '@/domain/errors/DescribeError'
+import type { StoreFileSystem } from '@/infrastructure/files/StoreFileSystem'
+import { StoreHttpClient } from '@/infrastructure/http/StoreHttpClient'
+import { asRecord, readNumber, type JsonRecord } from '@/infrastructure/json/JsonRecord'
+import type { CatalogPageProgress } from '@/domain/models/CatalogPage'
 
 const CLIENT_VERSION = '3.0.0'
 

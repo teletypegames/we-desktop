@@ -1,8 +1,8 @@
 import {
   readBoolean, readNumber, readOptionalString, readRecord, readString, type JsonRecord
-} from '../../json/JsonRecord'
-import type { CatalogAccess, CatalogPrice } from '../../../domain/models/CatalogAccess'
-import { SoftwareListCatalogDialect } from './SoftwareListCatalogDialect'
+} from '@/infrastructure/json/JsonRecord'
+import type { CatalogAccess, CatalogPrice } from '@/domain/models/CatalogAccess'
+import { SoftwareListCatalogDialect } from '@/infrastructure/engine/dialects/SoftwareListCatalogDialect'
 
 /**
  * The catalog as WarpEngine 0.5 serves it: the same entries, plus what they cost.

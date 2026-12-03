@@ -1,4 +1,4 @@
-import { DomainError } from './DomainError'
+import { DomainError } from '@/domain/errors/DomainError'
 
 /** The engine ran and failed: a non-zero exit, or a process that never started. */
 export class EngineInvocationError extends DomainError {

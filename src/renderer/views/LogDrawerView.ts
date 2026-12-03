@@ -1,5 +1,5 @@
-import { createElement, requireElement, setHidden, setText } from '../dom/Dom'
-import type { AppState } from '../state/AppStore'
+import { createElement, requireElement, setHidden, setText } from '@/renderer/dom/Dom'
+import type { AppState } from '@/renderer/state/AppStore'
 
 export interface LogDrawerViewCallbacks {
   readonly onOpenFolder: (directory: string) => void

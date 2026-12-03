@@ -1,6 +1,6 @@
-import type { AccountDto } from './AccountDto'
-import type { GameDto } from './GameDto'
-import type { StorePathsDto } from './StorePathsDto'
+import type { AccountDto } from '@/shared/contracts/dto/AccountDto'
+import type { GameDto } from '@/shared/contracts/dto/GameDto'
+import type { StorePathsDto } from '@/shared/contracts/dto/StorePathsDto'
 
 /** One `listGames` answer: what the catalog offers, and what was left out. */
 export interface CatalogListingDto {

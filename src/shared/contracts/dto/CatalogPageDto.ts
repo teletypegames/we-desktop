@@ -1,4 +1,4 @@
-import type { CatalogListingDto } from './CatalogListingDto'
+import type { CatalogListingDto } from '@/shared/contracts/dto/CatalogListingDto'
 
 /** One page of the catalog has arrived: how far the read has got, and the listing so far. */
 export interface CatalogPageDto {

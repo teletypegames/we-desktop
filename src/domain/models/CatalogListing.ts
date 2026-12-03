@@ -1,6 +1,6 @@
-import type { Game } from './Game'
-import type { StoreAccount } from './StoreAccount'
-import type { StorePaths } from './StorePaths'
+import type { Game } from '@/domain/models/Game'
+import type { StoreAccount } from '@/domain/models/StoreAccount'
+import type { StorePaths } from '@/domain/models/StorePaths'
 
 /** One reading of a store's catalog. */
 export interface CatalogListing {

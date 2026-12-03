@@ -1,11 +1,11 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import type { Preferences } from '../../domain/models/Preferences'
-import type { ApplicationEnvironment } from '../../domain/ports/ApplicationEnvironment'
-import type { PreferencesRepository } from '../../domain/ports/PreferencesRepository'
-import type { ViewMode } from '../../shared/contracts/dto/AppStateDto'
-import { LOCALES, type Locale } from '../../shared/i18n/MessageBundle'
-import { asRecord, readBoolean, readOptionalString } from '../json/JsonRecord'
+import type { Preferences } from '@/domain/models/Preferences'
+import type { ApplicationEnvironment } from '@/domain/ports/ApplicationEnvironment'
+import type { PreferencesRepository } from '@/domain/ports/PreferencesRepository'
+import type { ViewMode } from '@/shared/contracts/dto/AppStateDto'
+import { LOCALES, type Locale } from '@/shared/i18n/MessageBundle'
+import { asRecord, readBoolean, readOptionalString } from '@/infrastructure/json/JsonRecord'
 
 const VIEW_MODES: readonly ViewMode[] = ['grid', 'list']
 

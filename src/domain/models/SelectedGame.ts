@@ -1,6 +1,6 @@
-import type { CatalogAccess } from './CatalogAccess'
-import type { ForkParent } from './ForkParent'
-import type { UnavailableReason } from './Game'
+import type { CatalogAccess } from '@/domain/models/CatalogAccess'
+import type { ForkParent } from '@/domain/models/ForkParent'
+import type { UnavailableReason } from '@/domain/models/Game'
 
 /**
  * A catalog entry the store can install here, with the release it chose.

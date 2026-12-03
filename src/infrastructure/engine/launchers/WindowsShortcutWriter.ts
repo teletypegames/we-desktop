@@ -1,10 +1,10 @@
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
-import type { InstalledRecord } from '../../../domain/models/InstalledRecord'
-import { WEB_MODE } from '../../../domain/models/StoreConfiguration'
-import type { StoreFileSystem } from '../../files/StoreFileSystem'
-import { quoteForPowerShell } from './ShellQuoting'
+import type { InstalledRecord } from '@/domain/models/InstalledRecord'
+import { WEB_MODE } from '@/domain/models/StoreConfiguration'
+import type { StoreFileSystem } from '@/infrastructure/files/StoreFileSystem'
+import { quoteForPowerShell } from '@/infrastructure/engine/launchers/ShellQuoting'
 
 const POWERSHELL_TIMEOUT_MS = 60_000
 const DESCRIPTION_LIMIT = 250

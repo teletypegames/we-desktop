@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import { describeError } from '../../domain/errors/DescribeError'
-import { asRecord, readString } from '../json/JsonRecord'
-import { isWithin } from './Paths'
+import { describeError } from '@/domain/errors/DescribeError'
+import { asRecord, readString } from '@/infrastructure/json/JsonRecord'
+import { isWithin } from '@/infrastructure/files/Paths'
 
 /**
  * The mode an atomic write lands on when the caller names none.

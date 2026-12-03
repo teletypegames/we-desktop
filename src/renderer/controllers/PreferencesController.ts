@@ -1,6 +1,6 @@
-import type { BridgeApi } from '../../shared/contracts/BridgeApi'
-import type { ViewMode } from '../../shared/contracts/dto/AppStateDto'
-import type { AppStore } from '../state/AppStore'
+import type { BridgeApi } from '@/shared/contracts/BridgeApi'
+import type { ViewMode } from '@/shared/contracts/dto/AppStateDto'
+import type { AppStore } from '@/renderer/state/AppStore'
 
 /** What the window remembers: its language, whether the menu is open, and which view mode. */
 export class PreferencesController {

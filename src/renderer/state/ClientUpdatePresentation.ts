@@ -1,4 +1,4 @@
-import type { ClientUpdateDto } from '../../shared/contracts/dto/ClientUpdateDto'
+import type { ClientUpdateDto } from '@/shared/contracts/dto/ClientUpdateDto'
 
 /**
  * Where the update check stands, as the side menu shows it.

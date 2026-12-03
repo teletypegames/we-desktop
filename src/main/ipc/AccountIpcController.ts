@@ -1,11 +1,11 @@
 import os from 'node:os'
-import type { AccountDtoMapper } from '../../application/mappers/AccountDtoMapper'
-import type { AccountService, SignInResult } from '../../application/services/AccountService'
-import { describeError } from '../../domain/errors/DescribeError'
-import { IPC_CHANNELS } from '../../shared/contracts/IpcChannels'
-import type { AccountDto, SignInPromptDto } from '../../shared/contracts/dto/AccountDto'
-import type { WindowStreamBroadcaster } from '../streams/WindowStreamBroadcaster'
-import type { IpcRouter } from './IpcRouter'
+import type { AccountDtoMapper } from '@/application/mappers/AccountDtoMapper'
+import type { AccountService, SignInResult } from '@/application/services/AccountService'
+import { describeError } from '@/domain/errors/DescribeError'
+import { IPC_CHANNELS } from '@/shared/contracts/IpcChannels'
+import type { AccountDto, SignInPromptDto } from '@/shared/contracts/dto/AccountDto'
+import type { WindowStreamBroadcaster } from '@/main/streams/WindowStreamBroadcaster'
+import type { IpcRouter } from '@/main/ipc/IpcRouter'
 
 /**
  * Signing in and out.

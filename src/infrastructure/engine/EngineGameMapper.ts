@@ -1,11 +1,11 @@
-import type { Game, GameMode } from '../../domain/models/Game'
-import { gameKey, type InstalledRecord } from '../../domain/models/InstalledRecord'
-import type { SelectedGame, UnavailableEntry } from '../../domain/models/SelectedGame'
-import type { ServiceDescriptor } from '../../domain/models/ServiceDescriptor'
-import type { StoreAccount } from '../../domain/models/StoreAccount'
-import { APP_MODE, WEB_MODE } from '../../domain/models/StoreConfiguration'
-import type { CatalogVocabulary } from './CatalogVocabulary'
-import type { PlatformLabels } from './PlatformLabels'
+import type { Game, GameMode } from '@/domain/models/Game'
+import { gameKey, type InstalledRecord } from '@/domain/models/InstalledRecord'
+import type { SelectedGame, UnavailableEntry } from '@/domain/models/SelectedGame'
+import type { ServiceDescriptor } from '@/domain/models/ServiceDescriptor'
+import type { StoreAccount } from '@/domain/models/StoreAccount'
+import { APP_MODE, WEB_MODE } from '@/domain/models/StoreConfiguration'
+import type { CatalogVocabulary } from '@/infrastructure/engine/CatalogVocabulary'
+import type { PlatformLabels } from '@/infrastructure/engine/PlatformLabels'
 
 /**
  * What the engine found, as the `Game` the rest of the application reads.

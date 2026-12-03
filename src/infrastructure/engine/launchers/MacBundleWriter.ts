@@ -1,10 +1,10 @@
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
-import type { InstalledRecord } from '../../../domain/models/InstalledRecord'
-import { WEB_MODE } from '../../../domain/models/StoreConfiguration'
-import type { StoreFileSystem } from '../../files/StoreFileSystem'
-import { escapeForXml, quoteForShell } from './ShellQuoting'
+import type { InstalledRecord } from '@/domain/models/InstalledRecord'
+import { WEB_MODE } from '@/domain/models/StoreConfiguration'
+import type { StoreFileSystem } from '@/infrastructure/files/StoreFileSystem'
+import { escapeForXml, quoteForShell } from '@/infrastructure/engine/launchers/ShellQuoting'
 
 const RUNNER_MODE = 0o755
 const PLIST_MODE = 0o644

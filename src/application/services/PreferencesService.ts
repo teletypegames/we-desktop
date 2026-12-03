@@ -1,9 +1,9 @@
-import type { Preferences } from '../../domain/models/Preferences'
-import type { ApplicationEnvironment } from '../../domain/ports/ApplicationEnvironment'
-import type { PreferencesRepository } from '../../domain/ports/PreferencesRepository'
-import type { ViewMode } from '../../shared/contracts/dto/AppStateDto'
-import type { TranslationCatalog } from '../../shared/i18n/TranslationCatalog'
-import type { Locale } from '../../shared/i18n/MessageBundle'
+import type { Preferences } from '@/domain/models/Preferences'
+import type { ApplicationEnvironment } from '@/domain/ports/ApplicationEnvironment'
+import type { PreferencesRepository } from '@/domain/ports/PreferencesRepository'
+import type { ViewMode } from '@/shared/contracts/dto/AppStateDto'
+import type { TranslationCatalog } from '@/shared/i18n/TranslationCatalog'
+import type { Locale } from '@/shared/i18n/MessageBundle'
 
 /**
  * What the client remembers, and what it falls back to.

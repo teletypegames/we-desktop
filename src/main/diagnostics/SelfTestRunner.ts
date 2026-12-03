@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import type { BrowserWindow } from 'electron'
 import {
   asRecord, readBoolean, readNumber, readOptionalString, readString, readStringArray
-} from '../../infrastructure/json/JsonRecord'
+} from '@/infrastructure/json/JsonRecord'
 
 /**
  * How long to keep waiting for the window to have something on it.

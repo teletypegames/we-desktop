@@ -1,4 +1,4 @@
-import { BusyError } from '../../domain/errors/BusyError'
+import { BusyError } from '@/domain/errors/BusyError'
 
 /**
  * One engine call at a time.

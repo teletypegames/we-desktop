@@ -1,7 +1,7 @@
-import { describeError } from '../../domain/errors/DescribeError'
-import type { BridgeApi } from '../../shared/contracts/BridgeApi'
-import type { SignInFinishedDto } from '../../shared/contracts/dto/AccountDto'
-import type { AppStore } from '../state/AppStore'
+import { describeError } from '@/domain/errors/DescribeError'
+import type { BridgeApi } from '@/shared/contracts/BridgeApi'
+import type { SignInFinishedDto } from '@/shared/contracts/dto/AccountDto'
+import type { AppStore } from '@/renderer/state/AppStore'
 
 /**
  * Signing in and out, from the window's side.

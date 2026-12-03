@@ -1,9 +1,9 @@
 import path from 'node:path'
 import { BrowserWindow, dialog, type App, type IpcMain, type Shell } from 'electron'
-import { describeError } from '../domain/errors/DescribeError'
-import { ServiceContainer } from './composition/ServiceContainer'
-import { MainWindowFactory } from './MainWindowFactory'
-import { SelfTestRunner } from './diagnostics/SelfTestRunner'
+import { describeError } from '@/domain/errors/DescribeError'
+import { ServiceContainer } from '@/main/composition/ServiceContainer'
+import { MainWindowFactory } from '@/main/MainWindowFactory'
+import { SelfTestRunner } from '@/main/diagnostics/SelfTestRunner'
 
 const SELFTEST_FLAG = '--selftest'
 const SELFTEST_USER_DATA_DIRECTORY = 'warpstore-gui-selftest'

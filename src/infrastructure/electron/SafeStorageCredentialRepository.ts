@@ -1,9 +1,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { safeStorage } from 'electron'
-import type { CredentialRepository } from '../../domain/ports/CredentialRepository'
-import type { ApplicationEnvironment } from '../../domain/ports/ApplicationEnvironment'
-import { asRecord } from '../json/JsonRecord'
+import type { CredentialRepository } from '@/domain/ports/CredentialRepository'
+import type { ApplicationEnvironment } from '@/domain/ports/ApplicationEnvironment'
+import { asRecord } from '@/infrastructure/json/JsonRecord'
 
 const FILE_NAME = 'credentials.json'
 

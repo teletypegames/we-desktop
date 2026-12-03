@@ -1,13 +1,13 @@
-import { canonicalAssetKind } from '../../../domain/models/AssetKind'
-import type { SupportedWarpEngineVersion } from '../../../domain/models/WarpEngineVersion'
+import { canonicalAssetKind } from '@/domain/models/AssetKind'
+import type { SupportedWarpEngineVersion } from '@/domain/models/WarpEngineVersion'
 import {
   asRecord, readOptionalString, readRecord, readString, type JsonRecord
-} from '../../json/JsonRecord'
-import type { CatalogAccess } from '../../../domain/models/CatalogAccess'
-import type { ForkParent } from '../../../domain/models/ForkParent'
+} from '@/infrastructure/json/JsonRecord'
+import type { CatalogAccess } from '@/domain/models/CatalogAccess'
+import type { ForkParent } from '@/domain/models/ForkParent'
 import type {
   CatalogAsset, CatalogDialect, CatalogEntry, CatalogRelease, CatalogSoftware
-} from './CatalogDialect'
+} from '@/infrastructure/engine/dialects/CatalogDialect'
 
 /**
  * The catalog as every WarpEngine from 0.2 to 0.4 serves it.

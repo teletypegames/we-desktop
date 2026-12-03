@@ -1,7 +1,7 @@
-import type { Locale } from '../../i18n/MessageBundle'
-import type { MessageBundle } from '../../i18n/MessageBundle'
-import type { BrandDto } from './BrandDto'
-import type { InstalledStoreDto } from './InstalledStoreDto'
+import type { Locale } from '@/shared/i18n/MessageBundle'
+import type { MessageBundle } from '@/shared/i18n/MessageBundle'
+import type { BrandDto } from '@/shared/contracts/dto/BrandDto'
+import type { InstalledStoreDto } from '@/shared/contracts/dto/InstalledStoreDto'
 
 export type ViewMode = 'grid' | 'list'
 

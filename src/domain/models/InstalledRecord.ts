@@ -1,4 +1,4 @@
-import type { SelectedGame } from './SelectedGame'
+import type { SelectedGame } from '@/domain/models/SelectedGame'
 
 /**
  * One title as it exists on this machine: what was written, and where.

@@ -1,9 +1,9 @@
-import { ClientNotPublishedError } from '../../domain/errors/ClientNotPublishedError'
-import type { ClientIdentity } from '../../domain/models/ClientIdentity'
-import type { ClientRelease } from '../../domain/models/ClientRelease'
-import type { ClientReleaseGateway } from '../../domain/ports/ClientReleaseGateway'
-import type { HttpTextClient } from '../http/HttpTextClient'
-import { asRecord, readString, type JsonRecord } from '../json/JsonRecord'
+import { ClientNotPublishedError } from '@/domain/errors/ClientNotPublishedError'
+import type { ClientIdentity } from '@/domain/models/ClientIdentity'
+import type { ClientRelease } from '@/domain/models/ClientRelease'
+import type { ClientReleaseGateway } from '@/domain/ports/ClientReleaseGateway'
+import type { HttpTextClient } from '@/infrastructure/http/HttpTextClient'
+import { asRecord, readString, type JsonRecord } from '@/infrastructure/json/JsonRecord'
 
 /** The asset kind a release carries for each machine this client is packaged for. */
 const KIND_BY_MACHINE: Readonly<Record<string, string>> = {

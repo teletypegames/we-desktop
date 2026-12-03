@@ -1,5 +1,5 @@
 import path from 'node:path'
-import type { CatalogRelease } from './dialects/CatalogDialect'
+import type { CatalogRelease } from '@/infrastructure/engine/dialects/CatalogDialect'
 
 export interface PickedRelease {
   readonly version: string

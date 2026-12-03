@@ -1,4 +1,4 @@
-import type { Preferences } from '../models/Preferences'
+import type { Preferences } from '@/domain/models/Preferences'
 
 export interface PreferencesRepository {
   read: () => Preferences

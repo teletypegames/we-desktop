@@ -1,5 +1,5 @@
-import type { GameLauncher } from '../../domain/ports/GameLauncher'
-import type { CatalogService } from './CatalogService'
+import type { GameLauncher } from '@/domain/ports/GameLauncher'
+import type { CatalogService } from '@/application/services/CatalogService'
 
 /**
  * Starting a title the window asked for by name.

@@ -1,10 +1,10 @@
-import type { CatalogListing } from '../../domain/models/CatalogListing'
-import { isClientItself, type ClientIdentity } from '../../domain/models/ClientIdentity'
-import type { EngineProgressListener } from '../../domain/models/EngineProgress'
-import type { Game } from '../../domain/models/Game'
-import type { StorePaths } from '../../domain/models/StorePaths'
-import type { StoreCatalogGateway } from '../../domain/ports/StoreCatalogGateway'
-import type { StoreSelectionService } from './StoreSelectionService'
+import type { CatalogListing } from '@/domain/models/CatalogListing'
+import { isClientItself, type ClientIdentity } from '@/domain/models/ClientIdentity'
+import type { EngineProgressListener } from '@/domain/models/EngineProgress'
+import type { Game } from '@/domain/models/Game'
+import type { StorePaths } from '@/domain/models/StorePaths'
+import type { StoreCatalogGateway } from '@/domain/ports/StoreCatalogGateway'
+import type { StoreSelectionService } from '@/application/services/StoreSelectionService'
 
 /**
  * The catalog of the store that is open.

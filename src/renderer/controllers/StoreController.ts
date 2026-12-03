@@ -1,11 +1,11 @@
-import { describeError } from '../../domain/errors/DescribeError'
-import type { BridgeApi } from '../../shared/contracts/BridgeApi'
-import type { AppStateDto } from '../../shared/contracts/dto/AppStateDto'
-import type { BrandDto } from '../../shared/contracts/dto/BrandDto'
-import type { GameDto } from '../../shared/contracts/dto/GameDto'
-import type { RegistryStoreDto } from '../../shared/contracts/dto/RegistryStoreDto'
-import type { AppStore } from '../state/AppStore'
-import type { CatalogController } from './CatalogController'
+import { describeError } from '@/domain/errors/DescribeError'
+import type { BridgeApi } from '@/shared/contracts/BridgeApi'
+import type { AppStateDto } from '@/shared/contracts/dto/AppStateDto'
+import type { BrandDto } from '@/shared/contracts/dto/BrandDto'
+import type { GameDto } from '@/shared/contracts/dto/GameDto'
+import type { RegistryStoreDto } from '@/shared/contracts/dto/RegistryStoreDto'
+import type { AppStore } from '@/renderer/state/AppStore'
+import type { CatalogController } from '@/renderer/controllers/CatalogController'
 
 /** Asks the person a yes-or-no question and waits for the answer. */
 export type ConfirmQuestion = (question: string) => boolean

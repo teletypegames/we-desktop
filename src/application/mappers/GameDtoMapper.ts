@@ -1,7 +1,7 @@
-import { readAccessVerdict, type CatalogPrice } from '../../domain/models/CatalogAccess'
-import type { Game } from '../../domain/models/Game'
-import type { ForkParent } from '../../domain/models/ForkParent'
-import type { ForkParentDto, GameDto } from '../../shared/contracts/dto/GameDto'
+import { readAccessVerdict, type CatalogPrice } from '@/domain/models/CatalogAccess'
+import type { Game } from '@/domain/models/Game'
+import type { ForkParent } from '@/domain/models/ForkParent'
+import type { ForkParentDto, GameDto } from '@/shared/contracts/dto/GameDto'
 
 const ABSOLUTE_URL = /^https?:\/\//
 

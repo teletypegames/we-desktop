@@ -1,7 +1,7 @@
-import { StoreMissingError } from '../../domain/errors/StoreMissingError'
-import type { InstalledStore } from '../../domain/models/InstalledStore'
-import type { InstalledStoreRepository } from '../../domain/ports/InstalledStoreRepository'
-import type { PreferencesService } from './PreferencesService'
+import { StoreMissingError } from '@/domain/errors/StoreMissingError'
+import type { InstalledStore } from '@/domain/models/InstalledStore'
+import type { InstalledStoreRepository } from '@/domain/ports/InstalledStoreRepository'
+import type { PreferencesService } from '@/application/services/PreferencesService'
 
 /**
  * Which store is open.

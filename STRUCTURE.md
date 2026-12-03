@@ -26,6 +26,11 @@ ports. `main`, `preload` and `renderer` are hosts: they may import inward, and n
 imports them. There is no barrel file and no `index.ts` re-export — every import names
 the module it needs, so a cycle is visible in the diff that creates it.
 
+Imports go from the root, never relative: `@/` is `src/` (`tsconfig.json` `paths`), as in
+`import { DescribeError } from '@/domain/errors/DescribeError'`. TypeScript and esbuild read the
+alias; for the main process `scripts/resolve-aliases.mjs` turns it into relative `require`s in
+`build/` after `tsc`. ESLint refuses `./` and `../`.
+
 Two consequences worth stating, because they are the reason the layout pays for
 itself:
 

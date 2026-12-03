@@ -1,6 +1,6 @@
-import type { CatalogAccess } from '../../../domain/models/CatalogAccess'
-import type { ForkParent } from '../../../domain/models/ForkParent'
-import type { SupportedWarpEngineVersion } from '../../../domain/models/WarpEngineVersion'
+import type { CatalogAccess } from '@/domain/models/CatalogAccess'
+import type { ForkParent } from '@/domain/models/ForkParent'
+import type { SupportedWarpEngineVersion } from '@/domain/models/WarpEngineVersion'
 
 /**
  * How one WarpEngine version's catalog is shaped.

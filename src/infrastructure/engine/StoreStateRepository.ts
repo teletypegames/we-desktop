@@ -1,10 +1,10 @@
 import {
   gameKey, recordScope, type InstalledRecord
-} from '../../domain/models/InstalledRecord'
+} from '@/domain/models/InstalledRecord'
 import {
   asRecord, readOptionalString, readString, type JsonRecord
-} from '../json/JsonRecord'
-import type { StoreFileSystem } from '../files/StoreFileSystem'
+} from '@/infrastructure/json/JsonRecord'
+import type { StoreFileSystem } from '@/infrastructure/files/StoreFileSystem'
 
 /** Bumped when the on-disk shape changes. v1 keyed `installed` by bare software name. */
 const STATE_VERSION = 2

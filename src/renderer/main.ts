@@ -1,5 +1,5 @@
-import { describeError } from '../domain/errors/DescribeError'
-import { RendererApplication } from './RendererApplication'
+import { describeError } from '@/domain/errors/DescribeError'
+import { RendererApplication } from '@/renderer/RendererApplication'
 
 // The renderer's entry point. Errors here would otherwise be invisible: the main
 // process log stays empty when the page throws, so the window says it out loud.

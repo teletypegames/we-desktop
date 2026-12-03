@@ -1,9 +1,9 @@
 import type { BrowserWindow } from 'electron'
-import type { EngineProgressListener } from '../../domain/models/EngineProgress'
-import { IPC_CHANNELS } from '../../shared/contracts/IpcChannels'
-import type { SignInFinishedDto } from '../../shared/contracts/dto/AccountDto'
-import type { CatalogPageDto } from '../../shared/contracts/dto/CatalogPageDto'
-import type { SyncEventDto } from '../../shared/contracts/dto/SyncEventDto'
+import type { EngineProgressListener } from '@/domain/models/EngineProgress'
+import { IPC_CHANNELS } from '@/shared/contracts/IpcChannels'
+import type { SignInFinishedDto } from '@/shared/contracts/dto/AccountDto'
+import type { CatalogPageDto } from '@/shared/contracts/dto/CatalogPageDto'
+import type { SyncEventDto } from '@/shared/contracts/dto/SyncEventDto'
 
 /**
  * The one-way streams to the window: log lines, progress events, busy state, and how a

@@ -1,6 +1,6 @@
-import { describeError } from '../../domain/errors/DescribeError'
-import type { BridgeApi } from '../../shared/contracts/BridgeApi'
-import type { AppStore } from '../state/AppStore'
+import { describeError } from '@/domain/errors/DescribeError'
+import type { BridgeApi } from '@/shared/contracts/BridgeApi'
+import type { AppStore } from '@/renderer/state/AppStore'
 
 /**
  * The client's own update check, as the window performs it.

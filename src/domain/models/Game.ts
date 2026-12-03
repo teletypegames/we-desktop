@@ -1,5 +1,5 @@
-import type { CatalogAccess } from './CatalogAccess'
-import type { ForkParent } from './ForkParent'
+import type { CatalogAccess } from '@/domain/models/CatalogAccess'
+import type { ForkParent } from '@/domain/models/ForkParent'
 
 /** How a title runs: unpacked on this machine, or served as a web build. */
 export type GameMode = 'app' | 'web'

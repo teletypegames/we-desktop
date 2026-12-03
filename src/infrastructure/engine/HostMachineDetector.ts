@@ -1,4 +1,4 @@
-import type { HostMachine } from '../../domain/models/HostMachine'
+import type { HostMachine } from '@/domain/models/HostMachine'
 
 /**
  * This machine, as the release picker needs to know it.

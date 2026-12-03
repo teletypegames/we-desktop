@@ -1,5 +1,5 @@
-import { asRecord, readRecord } from '../json/JsonRecord'
-import type { StoreFileSystem } from '../files/StoreFileSystem'
+import { asRecord, readRecord } from '@/infrastructure/json/JsonRecord'
+import type { StoreFileSystem } from '@/infrastructure/files/StoreFileSystem'
 
 /**
  * The status list 3.1.0 and earlier wrote into every store they set up.

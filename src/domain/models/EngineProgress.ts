@@ -1,6 +1,6 @@
-import type { SyncEventDto } from '../../shared/contracts/dto/SyncEventDto'
-import type { CatalogListing } from './CatalogListing'
-import type { CatalogPageProgress } from './CatalogPage'
+import type { SyncEventDto } from '@/shared/contracts/dto/SyncEventDto'
+import type { CatalogListing } from '@/domain/models/CatalogListing'
+import type { CatalogPageProgress } from '@/domain/models/CatalogPage'
 
 /**
  * How a long-running engine call reports itself.

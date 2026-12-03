@@ -1,10 +1,10 @@
 import {
   DEFAULT_SERVICE_DESCRIPTOR, type AuthDescriptor, type DeviceAuthDescriptor,
   type ServiceDescriptor
-} from '../../domain/models/ServiceDescriptor'
-import { HttpStatusError } from '../http/HttpStatusError'
-import type { StoreHttpClient } from '../http/StoreHttpClient'
-import { asRecord, readBoolean, readNumber, readOptionalString, readRecord } from '../json/JsonRecord'
+} from '@/domain/models/ServiceDescriptor'
+import { HttpStatusError } from '@/infrastructure/http/HttpStatusError'
+import type { StoreHttpClient } from '@/infrastructure/http/StoreHttpClient'
+import { asRecord, readBoolean, readNumber, readOptionalString, readRecord } from '@/infrastructure/json/JsonRecord'
 
 const SERVICE_PATH = '/api/service'
 

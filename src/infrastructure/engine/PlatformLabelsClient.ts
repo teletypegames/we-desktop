@@ -1,8 +1,8 @@
-import { HttpStatusError } from '../http/HttpStatusError'
-import type { StoreHttpClient } from '../http/StoreHttpClient'
-import type { StoreFileSystem } from '../files/StoreFileSystem'
-import { asRecord, readOptionalString, readRecord } from '../json/JsonRecord'
-import { NO_LABELS, PlatformLabels } from './PlatformLabels'
+import { HttpStatusError } from '@/infrastructure/http/HttpStatusError'
+import type { StoreHttpClient } from '@/infrastructure/http/StoreHttpClient'
+import type { StoreFileSystem } from '@/infrastructure/files/StoreFileSystem'
+import { asRecord, readOptionalString, readRecord } from '@/infrastructure/json/JsonRecord'
+import { NO_LABELS, PlatformLabels } from '@/infrastructure/engine/PlatformLabels'
 
 const BUILDS_PATH = '/api/builds'
 

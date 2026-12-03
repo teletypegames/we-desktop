@@ -1,13 +1,13 @@
-import type { Brand } from '../../domain/models/Brand'
-import type { InstalledStore } from '../../domain/models/InstalledStore'
-import type { ApplicationEnvironment } from '../../domain/ports/ApplicationEnvironment'
-import type { AppStateDto } from '../../shared/contracts/dto/AppStateDto'
-import type { TranslationCatalog } from '../../shared/i18n/TranslationCatalog'
-import type { BrandDtoMapper } from '../mappers/BrandDtoMapper'
-import type { InstalledStoreDtoMapper } from '../mappers/InstalledStoreDtoMapper'
-import type { PreferencesService } from './PreferencesService'
-import type { StoreProvisioningService } from './StoreProvisioningService'
-import type { StoreSelectionService } from './StoreSelectionService'
+import type { Brand } from '@/domain/models/Brand'
+import type { InstalledStore } from '@/domain/models/InstalledStore'
+import type { ApplicationEnvironment } from '@/domain/ports/ApplicationEnvironment'
+import type { AppStateDto } from '@/shared/contracts/dto/AppStateDto'
+import type { TranslationCatalog } from '@/shared/i18n/TranslationCatalog'
+import type { BrandDtoMapper } from '@/application/mappers/BrandDtoMapper'
+import type { InstalledStoreDtoMapper } from '@/application/mappers/InstalledStoreDtoMapper'
+import type { PreferencesService } from '@/application/services/PreferencesService'
+import type { StoreProvisioningService } from '@/application/services/StoreProvisioningService'
+import type { StoreSelectionService } from '@/application/services/StoreSelectionService'
 
 /**
  * Everything the window needs before it can paint anything, in one answer.

@@ -1,8 +1,8 @@
 import {
   NO_ACCOUNT, type SignInOutcome, type SignInPrompt, type StoreAccount
-} from '../../domain/models/StoreAccount'
-import type { StoreCatalogGateway } from '../../domain/ports/StoreCatalogGateway'
-import type { StoreSelectionService } from './StoreSelectionService'
+} from '@/domain/models/StoreAccount'
+import type { StoreCatalogGateway } from '@/domain/ports/StoreCatalogGateway'
+import type { StoreSelectionService } from '@/application/services/StoreSelectionService'
 
 /** A sign-in that is under way: what to show, and how it ended. */
 export interface SignInSession {

@@ -1,12 +1,12 @@
 import path from 'node:path'
 import {
   OPERATING_SYSTEM_PATHS, toSafeFileName, type DesktopLayout
-} from '../../domain/models/DesktopLayout'
-import type { InstalledRecord } from '../../domain/models/InstalledRecord'
-import type { SelectedGame } from '../../domain/models/SelectedGame'
-import type { StoreConfiguration } from '../../domain/models/StoreConfiguration'
-import { expandHome, expandPathSpecification } from '../files/Paths'
-import type { HostMachineDetector } from './HostMachineDetector'
+} from '@/domain/models/DesktopLayout'
+import type { InstalledRecord } from '@/domain/models/InstalledRecord'
+import type { SelectedGame } from '@/domain/models/SelectedGame'
+import type { StoreConfiguration } from '@/domain/models/StoreConfiguration'
+import { expandHome, expandPathSpecification } from '@/infrastructure/files/Paths'
+import type { HostMachineDetector } from '@/infrastructure/engine/HostMachineDetector'
 
 /**
  * Where this store writes on this machine.

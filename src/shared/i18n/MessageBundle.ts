@@ -1,4 +1,4 @@
-import type { MessageKey } from './EnglishMessages'
+import type { MessageKey } from '@/shared/i18n/EnglishMessages'
 
 /** One complete language. Partial bundles are not a thing: the type forbids them. */
 export type MessageBundle = Readonly<Record<MessageKey, string>>

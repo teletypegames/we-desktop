@@ -1,12 +1,12 @@
-import type { EngineProgressListener } from '../../domain/models/EngineProgress'
-import type { InstalledStore } from '../../domain/models/InstalledStore'
-import type { RegistryStore } from '../../domain/models/RegistryStore'
-import { deriveStoreId } from '../../domain/models/StoreIdentity'
-import type { InstalledStoreRepository } from '../../domain/ports/InstalledStoreRepository'
-import type { StoreEngineInstaller } from '../../domain/ports/StoreEngineInstaller'
-import type { StoreCatalogGateway } from '../../domain/ports/StoreCatalogGateway'
-import type { StoreRegistryRepository } from '../../domain/ports/StoreRegistryRepository'
-import type { StoreSelectionService } from './StoreSelectionService'
+import type { EngineProgressListener } from '@/domain/models/EngineProgress'
+import type { InstalledStore } from '@/domain/models/InstalledStore'
+import type { RegistryStore } from '@/domain/models/RegistryStore'
+import { deriveStoreId } from '@/domain/models/StoreIdentity'
+import type { InstalledStoreRepository } from '@/domain/ports/InstalledStoreRepository'
+import type { StoreEngineInstaller } from '@/domain/ports/StoreEngineInstaller'
+import type { StoreCatalogGateway } from '@/domain/ports/StoreCatalogGateway'
+import type { StoreRegistryRepository } from '@/domain/ports/StoreRegistryRepository'
+import type { StoreSelectionService } from '@/application/services/StoreSelectionService'
 
 /**
  * Getting a store onto this machine.

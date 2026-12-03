@@ -1,9 +1,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import type { InstalledRecord } from '../../../domain/models/InstalledRecord'
-import { WEB_MODE } from '../../../domain/models/StoreConfiguration'
-import type { StoreFileSystem } from '../../files/StoreFileSystem'
-import { quoteForShell } from './ShellQuoting'
+import type { InstalledRecord } from '@/domain/models/InstalledRecord'
+import { WEB_MODE } from '@/domain/models/StoreConfiguration'
+import type { StoreFileSystem } from '@/infrastructure/files/StoreFileSystem'
+import { quoteForShell } from '@/infrastructure/engine/launchers/ShellQuoting'
 
 const LAUNCHER_MODE = 0o755
 const COMMENT_LIMIT = 120

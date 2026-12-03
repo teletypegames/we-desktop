@@ -1,8 +1,8 @@
-import { HttpStatusError } from '../http/HttpStatusError'
-import type { StoreHttpClient } from '../http/StoreHttpClient'
-import type { StoreFileSystem } from '../files/StoreFileSystem'
-import { asRecord, readOptionalString, type JsonRecord } from '../json/JsonRecord'
-import { CatalogVocabulary, NO_VOCABULARY } from './CatalogVocabulary'
+import { HttpStatusError } from '@/infrastructure/http/HttpStatusError'
+import type { StoreHttpClient } from '@/infrastructure/http/StoreHttpClient'
+import type { StoreFileSystem } from '@/infrastructure/files/StoreFileSystem'
+import { asRecord, readOptionalString, type JsonRecord } from '@/infrastructure/json/JsonRecord'
+import { CatalogVocabulary, NO_VOCABULARY } from '@/infrastructure/engine/CatalogVocabulary'
 
 const VOCABULARY_PATH = '/api/software/vocabulary'
 

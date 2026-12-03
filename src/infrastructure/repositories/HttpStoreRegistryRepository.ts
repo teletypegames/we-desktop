@@ -1,9 +1,9 @@
-import { RegistryUnavailableError } from '../../domain/errors/RegistryUnavailableError'
-import type { RegistryStore } from '../../domain/models/RegistryStore'
-import type { StoreRegistryRepository } from '../../domain/ports/StoreRegistryRepository'
-import { asRecord, readString, type JsonRecord } from '../json/JsonRecord'
-import type { BuildConfiguration } from '../config/BuildConfiguration'
-import type { HttpTextClient } from '../http/HttpTextClient'
+import { RegistryUnavailableError } from '@/domain/errors/RegistryUnavailableError'
+import type { RegistryStore } from '@/domain/models/RegistryStore'
+import type { StoreRegistryRepository } from '@/domain/ports/StoreRegistryRepository'
+import { asRecord, readString, type JsonRecord } from '@/infrastructure/json/JsonRecord'
+import type { BuildConfiguration } from '@/infrastructure/config/BuildConfiguration'
+import type { HttpTextClient } from '@/infrastructure/http/HttpTextClient'
 
 const DEFAULT_REGISTRY_URL = 'https://teletypegames.org/api/stores'
 

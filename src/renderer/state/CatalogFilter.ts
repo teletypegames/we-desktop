@@ -1,5 +1,5 @@
-import type { GameDto } from '../../shared/contracts/dto/GameDto'
-import type { MessageBundle } from '../../shared/i18n/MessageBundle'
+import type { GameDto } from '@/shared/contracts/dto/GameDto'
+import type { MessageBundle } from '@/shared/i18n/MessageBundle'
 
 /**
  * The four axes the catalog is narrowed along, and the text typed into the search box.

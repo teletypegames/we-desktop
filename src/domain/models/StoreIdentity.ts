@@ -1,4 +1,4 @@
-import type { RegistryStore } from './RegistryStore'
+import type { RegistryStore } from '@/domain/models/RegistryStore'
 
 /**
  * A store id, from whatever the registry gave us.

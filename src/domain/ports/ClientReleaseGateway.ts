@@ -1,4 +1,4 @@
-import type { ClientRelease } from '../models/ClientRelease'
+import type { ClientRelease } from '@/domain/models/ClientRelease'
 
 /**
  * Where this client's own releases are published.

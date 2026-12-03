@@ -1,4 +1,4 @@
-import type { RegistryStoreDto } from '../../shared/contracts/dto/RegistryStoreDto'
+import type { RegistryStoreDto } from '@/shared/contracts/dto/RegistryStoreDto'
 
 /** A button on the gate, and what choosing it does. */
 export interface GateAction {

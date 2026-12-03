@@ -1,4 +1,4 @@
-import { DomainError } from './DomainError'
+import { DomainError } from '@/domain/errors/DomainError'
 
 export class StoreMissingError extends DomainError {
   public override readonly code: string = 'STORE_MISSING'

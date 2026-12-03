@@ -1,4 +1,4 @@
-import type { MessageBundle } from './MessageBundle'
+import type { MessageBundle } from '@/shared/i18n/MessageBundle'
 
 /**
  * Hungarian. Catalog text — titles, descriptions — is never translated here: it

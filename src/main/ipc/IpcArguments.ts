@@ -1,6 +1,6 @@
-import { asRecord, readString } from '../../infrastructure/json/JsonRecord'
-import type { ViewMode } from '../../shared/contracts/dto/AppStateDto'
-import type { RegistryStoreDto } from '../../shared/contracts/dto/RegistryStoreDto'
+import { asRecord, readString } from '@/infrastructure/json/JsonRecord'
+import type { ViewMode } from '@/shared/contracts/dto/AppStateDto'
+import type { RegistryStoreDto } from '@/shared/contracts/dto/RegistryStoreDto'
 
 const VIEW_MODES: readonly ViewMode[] = ['grid', 'list']
 

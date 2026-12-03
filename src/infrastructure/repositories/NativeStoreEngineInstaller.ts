@@ -1,11 +1,11 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import type { EngineProgressListener } from '../../domain/models/EngineProgress'
-import type { InstalledStore } from '../../domain/models/InstalledStore'
-import type { RegistryStore } from '../../domain/models/RegistryStore'
-import { DESKTOP_STORE_ENGINE } from '../../domain/models/StoreEngine'
-import { deriveStoreId } from '../../domain/models/StoreIdentity'
-import type { StoreEngineInstaller } from '../../domain/ports/StoreEngineInstaller'
+import type { EngineProgressListener } from '@/domain/models/EngineProgress'
+import type { InstalledStore } from '@/domain/models/InstalledStore'
+import type { RegistryStore } from '@/domain/models/RegistryStore'
+import { DESKTOP_STORE_ENGINE } from '@/domain/models/StoreEngine'
+import { deriveStoreId } from '@/domain/models/StoreIdentity'
+import type { StoreEngineInstaller } from '@/domain/ports/StoreEngineInstaller'
 
 const CONFIG_FILE_NAME = 'config.json'
 

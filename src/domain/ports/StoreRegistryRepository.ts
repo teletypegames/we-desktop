@@ -1,4 +1,4 @@
-import type { RegistryStore } from '../models/RegistryStore'
+import type { RegistryStore } from '@/domain/models/RegistryStore'
 
 /** Which stores exist at all — the site's answer, not this client's. */
 export interface StoreRegistryRepository {

@@ -1,6 +1,6 @@
 import http from 'node:http'
 import https from 'node:https'
-import { HttpStatusError } from './HttpStatusError'
+import { HttpStatusError } from '@/infrastructure/http/HttpStatusError'
 
 const REQUEST_TIMEOUT_MS = 60_000
 const MAX_REDIRECTS = 5

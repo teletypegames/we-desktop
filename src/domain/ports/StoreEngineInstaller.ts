@@ -1,6 +1,6 @@
-import type { EngineProgressListener } from '../models/EngineProgress'
-import type { InstalledStore } from '../models/InstalledStore'
-import type { RegistryStore } from '../models/RegistryStore'
+import type { EngineProgressListener } from '@/domain/models/EngineProgress'
+import type { InstalledStore } from '@/domain/models/InstalledStore'
+import type { RegistryStore } from '@/domain/models/RegistryStore'
 
 /**
  * Setting up a store where there is none.

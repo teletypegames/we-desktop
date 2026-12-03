@@ -1,8 +1,8 @@
-import type { GameDto } from '../../shared/contracts/dto/GameDto'
-import { closeDetailsOnOutsideClick, requireElement } from '../dom/Dom'
-import type { AppState } from '../state/AppStore'
-import { nearEnd, renderListing } from './Listing'
-import type { GameCardView } from './GameCardView'
+import type { GameDto } from '@/shared/contracts/dto/GameDto'
+import { closeDetailsOnOutsideClick, requireElement } from '@/renderer/dom/Dom'
+import type { AppState } from '@/renderer/state/AppStore'
+import { nearEnd, renderListing } from '@/renderer/views/Listing'
+import type { GameCardView } from '@/renderer/views/GameCardView'
 
 /** The grid of cards; on screen while there is no gate and the view mode says grid. */
 export class CatalogGridView {

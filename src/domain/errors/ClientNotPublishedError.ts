@@ -1,4 +1,4 @@
-import { DomainError } from './DomainError'
+import { DomainError } from '@/domain/errors/DomainError'
 
 /** The catalog this client checks for updates does not list it (yet). */
 export class ClientNotPublishedError extends DomainError {

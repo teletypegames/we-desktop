@@ -1,12 +1,12 @@
-import type { GameDto } from '../../shared/contracts/dto/GameDto'
-import type { InstalledStoreDto } from '../../shared/contracts/dto/InstalledStoreDto'
-import type { RegistryStoreDto } from '../../shared/contracts/dto/RegistryStoreDto'
-import type { ViewMode } from '../../shared/contracts/dto/AppStateDto'
-import type { Locale } from '../../shared/i18n/MessageBundle'
-import { createElement, describeControl, requireElement, setHidden, setText } from '../dom/Dom'
-import { createIcon } from '../dom/Icon'
-import type { AppState } from '../state/AppStore'
-import { SETTINGS_TABS, type SettingsTab } from '../state/SettingsTab'
+import type { GameDto } from '@/shared/contracts/dto/GameDto'
+import type { InstalledStoreDto } from '@/shared/contracts/dto/InstalledStoreDto'
+import type { RegistryStoreDto } from '@/shared/contracts/dto/RegistryStoreDto'
+import type { ViewMode } from '@/shared/contracts/dto/AppStateDto'
+import type { Locale } from '@/shared/i18n/MessageBundle'
+import { createElement, describeControl, requireElement, setHidden, setText } from '@/renderer/dom/Dom'
+import { createIcon } from '@/renderer/dom/Icon'
+import type { AppState } from '@/renderer/state/AppStore'
+import { SETTINGS_TABS, type SettingsTab } from '@/renderer/state/SettingsTab'
 
 export interface SettingsViewCallbacks {
   readonly onClose: () => void

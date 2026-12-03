@@ -1,12 +1,12 @@
-import { describeHost, resolveForHost, type HostMachine } from '../../domain/models/HostMachine'
-import type { UnavailableReason } from '../../domain/models/Game'
-import { gameKey } from '../../domain/models/InstalledRecord'
+import { describeHost, resolveForHost, type HostMachine } from '@/domain/models/HostMachine'
+import type { UnavailableReason } from '@/domain/models/Game'
+import { gameKey } from '@/domain/models/InstalledRecord'
 import type {
   CatalogSurvey, SelectedGame, UnavailableEntry
-} from '../../domain/models/SelectedGame'
-import type { AssetSpecification, StoreConfiguration } from '../../domain/models/StoreConfiguration'
-import type { CatalogEntry, CatalogSoftware } from './dialects/CatalogDialect'
-import { pickRelease } from './ReleasePicker'
+} from '@/domain/models/SelectedGame'
+import type { AssetSpecification, StoreConfiguration } from '@/domain/models/StoreConfiguration'
+import type { CatalogEntry, CatalogSoftware } from '@/infrastructure/engine/dialects/CatalogDialect'
+import { pickRelease } from '@/infrastructure/engine/ReleasePicker'
 
 /**
  * The catalog, turned into what this machine can and cannot install.

@@ -1,7 +1,7 @@
-import type { GameDto } from '../../shared/contracts/dto/GameDto'
-import type { MessageBundle } from '../../shared/i18n/MessageBundle'
-import { createElement, describeControl } from '../dom/Dom'
-import { createIcon } from '../dom/Icon'
+import type { GameDto } from '@/shared/contracts/dto/GameDto'
+import type { MessageBundle } from '@/shared/i18n/MessageBundle'
+import { createElement, describeControl } from '@/renderer/dom/Dom'
+import { createIcon } from '@/renderer/dom/Icon'
 
 export interface GameCardViewCallbacks {
   readonly onInstall: (name: string) => void

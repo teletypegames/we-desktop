@@ -1,5 +1,5 @@
-import type { ViewMode } from '../../shared/contracts/dto/AppStateDto'
-import type { Locale } from '../../shared/i18n/MessageBundle'
+import type { ViewMode } from '@/shared/contracts/dto/AppStateDto'
+import type { Locale } from '@/shared/i18n/MessageBundle'
 
 /** What the client remembers between runs. Every field optional: a fresh install has none. */
 export interface Preferences {

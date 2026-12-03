@@ -1,7 +1,7 @@
-import type { GameDto } from '../../shared/contracts/dto/GameDto'
-import { setHidden, setText } from '../dom/Dom'
-import type { AppState } from '../state/AppStore'
-import { matchesFilter } from '../state/CatalogFilter'
+import type { GameDto } from '@/shared/contracts/dto/GameDto'
+import { setHidden, setText } from '@/renderer/dom/Dom'
+import type { AppState } from '@/renderer/state/AppStore'
+import { matchesFilter } from '@/renderer/state/CatalogFilter'
 
 /** How close to the bottom, in pixels, counts as "nearing the end". */
 export const NEAR_END_PX = 600

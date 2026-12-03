@@ -1,6 +1,6 @@
-import type { DeviceAuthDescriptor } from '../../domain/models/ServiceDescriptor'
-import type { StoreHttpClient } from '../http/StoreHttpClient'
-import { asRecord, readNumber, readOptionalString, readString } from '../json/JsonRecord'
+import type { DeviceAuthDescriptor } from '@/domain/models/ServiceDescriptor'
+import type { StoreHttpClient } from '@/infrastructure/http/StoreHttpClient'
+import { asRecord, readNumber, readOptionalString, readString } from '@/infrastructure/json/JsonRecord'
 
 /** What the server said when asked for a code pair. */
 export interface DeviceCodeRequest {

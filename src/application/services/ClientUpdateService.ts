@@ -1,6 +1,6 @@
-import { checkForUpdate, type ClientUpdateCheck } from '../../domain/models/ClientRelease'
-import type { ApplicationEnvironment } from '../../domain/ports/ApplicationEnvironment'
-import type { ClientReleaseGateway } from '../../domain/ports/ClientReleaseGateway'
+import { checkForUpdate, type ClientUpdateCheck } from '@/domain/models/ClientRelease'
+import type { ApplicationEnvironment } from '@/domain/ports/ApplicationEnvironment'
+import type { ClientReleaseGateway } from '@/domain/ports/ClientReleaseGateway'
 
 /**
  * Whether a newer client than this one is published.

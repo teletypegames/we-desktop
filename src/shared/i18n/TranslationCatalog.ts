@@ -1,6 +1,6 @@
-import { ENGLISH_MESSAGES } from './EnglishMessages'
-import { HUNGARIAN_MESSAGES } from './HungarianMessages'
-import { LOCALES, type Locale, type MessageBundle } from './MessageBundle'
+import { ENGLISH_MESSAGES } from '@/shared/i18n/EnglishMessages'
+import { HUNGARIAN_MESSAGES } from '@/shared/i18n/HungarianMessages'
+import { LOCALES, type Locale, type MessageBundle } from '@/shared/i18n/MessageBundle'
 
 const BUNDLES: Readonly<Record<Locale, MessageBundle>> = {
   en: ENGLISH_MESSAGES,

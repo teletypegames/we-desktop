@@ -1,16 +1,16 @@
-import { canonicalAssetKind } from '../../domain/models/AssetKind'
-import type { HostSpecific } from '../../domain/models/HostMachine'
+import { canonicalAssetKind } from '@/domain/models/AssetKind'
+import type { HostSpecific } from '@/domain/models/HostMachine'
 import {
   APP_MODE, DEFAULT_STORE_CONFIGURATION, WEB_MODE,
   type AssetSpecification, type BehaviorConfiguration, type CatalogConfiguration,
   type InstallConfiguration, type PathsConfiguration, type PlatformConfiguration,
   type StoreConfiguration, type StoreDescriptor
-} from '../../domain/models/StoreConfiguration'
+} from '@/domain/models/StoreConfiguration'
 import {
   asRecord, readBoolean, readNumber, readOptionalString, readRecord, readString,
   readStringArray, type JsonRecord
-} from '../json/JsonRecord'
-import type { StoreFileSystem } from '../files/StoreFileSystem'
+} from '@/infrastructure/json/JsonRecord'
+import type { StoreFileSystem } from '@/infrastructure/files/StoreFileSystem'
 
 /**
  * A store's `config.json`, read onto the defaults.

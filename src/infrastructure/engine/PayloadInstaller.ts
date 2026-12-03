@@ -1,9 +1,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import type { SelectedGame } from '../../domain/models/SelectedGame'
-import { ZipArchive } from '../archive/ZipArchive'
-import type { StoreFileSystem } from '../files/StoreFileSystem'
-import type { CatalogClient } from './CatalogClient'
+import type { SelectedGame } from '@/domain/models/SelectedGame'
+import { ZipArchive } from '@/infrastructure/archive/ZipArchive'
+import type { StoreFileSystem } from '@/infrastructure/files/StoreFileSystem'
+import type { CatalogClient } from '@/infrastructure/engine/CatalogClient'
 
 /** Files that are never the program: data, libraries and documentation. */
 const NEVER_A_PROGRAM: readonly string[] =

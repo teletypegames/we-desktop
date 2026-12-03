@@ -1,5 +1,5 @@
-import type { StorePaths } from '../../domain/models/StorePaths'
-import type { StorePathsDto } from '../../shared/contracts/dto/StorePathsDto'
+import type { StorePaths } from '@/domain/models/StorePaths'
+import type { StorePathsDto } from '@/shared/contracts/dto/StorePathsDto'
 
 export class StorePathsDtoMapper {
   public toDto (paths: StorePaths): StorePathsDto {

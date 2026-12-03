@@ -1,8 +1,8 @@
-import type { RegistryStoreDto } from '../../shared/contracts/dto/RegistryStoreDto'
-import { createElement, requireElement, setHidden, setText } from '../dom/Dom'
-import type { MessageBundle } from '../../shared/i18n/MessageBundle'
-import type { AppState } from '../state/AppStore'
-import type { GateCustom, GateLink, GatePresentation } from '../state/GatePresentation'
+import type { RegistryStoreDto } from '@/shared/contracts/dto/RegistryStoreDto'
+import { createElement, requireElement, setHidden, setText } from '@/renderer/dom/Dom'
+import type { MessageBundle } from '@/shared/i18n/MessageBundle'
+import type { AppState } from '@/renderer/state/AppStore'
+import type { GateCustom, GateLink, GatePresentation } from '@/renderer/state/GatePresentation'
 
 /**
  * The screen shown instead of the grid when there is nothing to drive: no store yet,

@@ -26,6 +26,8 @@ export default tseslint.config(
       '@typescript-eslint/no-floating-promises': 'error',
       '@typescript-eslint/no-unnecessary-condition': 'error',
       '@typescript-eslint/switch-exhaustiveness-check': 'error',
+      // Every import of the app's own code goes from the root (`@/` is src/, tsconfig.json paths).
+      'no-restricted-imports': ['error', { patterns: [{ group: ['./*', '../*', '.', '..'], message: 'Import through the root alias @/… (src), not a relative path.' }] }],
 
       // The naming patterns STRUCTURE.md documents, enforced rather than trusted.
       '@typescript-eslint/naming-convention': ['error',

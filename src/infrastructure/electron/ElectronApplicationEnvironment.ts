@@ -1,6 +1,6 @@
 import path from 'node:path'
 import type { App } from 'electron'
-import type { ApplicationEnvironment } from '../../domain/ports/ApplicationEnvironment'
+import type { ApplicationEnvironment } from '@/domain/ports/ApplicationEnvironment'
 
 /** The host application, as the services see it. Keeps `electron` out of them. */
 export class ElectronApplicationEnvironment implements ApplicationEnvironment {

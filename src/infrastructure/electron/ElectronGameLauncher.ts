@@ -2,8 +2,8 @@ import { spawn } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import type { Shell } from 'electron'
-import type { Game } from '../../domain/models/Game'
-import type { GameLauncher } from '../../domain/ports/GameLauncher'
+import type { Game } from '@/domain/models/Game'
+import type { GameLauncher } from '@/domain/ports/GameLauncher'
 
 /**
  * Launching what was installed.

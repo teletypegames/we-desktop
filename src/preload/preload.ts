@@ -1,21 +1,21 @@
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron'
 import {
   BRIDGE_GLOBAL_NAME, type BridgeApi, type StreamListener
-} from '../shared/contracts/BridgeApi'
-import { IPC_CHANNELS, type IpcChannel } from '../shared/contracts/IpcChannels'
+} from '@/shared/contracts/BridgeApi'
+import { IPC_CHANNELS, type IpcChannel } from '@/shared/contracts/IpcChannels'
 import type {
   AccountDto, SignInFinishedDto, SignInPromptDto
-} from '../shared/contracts/dto/AccountDto'
-import type { AppStateDto, ViewMode } from '../shared/contracts/dto/AppStateDto'
-import type { CatalogListingDto } from '../shared/contracts/dto/CatalogListingDto'
-import type { CatalogPageDto } from '../shared/contracts/dto/CatalogPageDto'
-import type { ClientUpdateDto } from '../shared/contracts/dto/ClientUpdateDto'
-import type { LocaleSelectionDto } from '../shared/contracts/dto/LocaleSelectionDto'
-import type { RegistryResultDto } from '../shared/contracts/dto/RegistryResultDto'
-import type { RegistryStoreDto } from '../shared/contracts/dto/RegistryStoreDto'
-import type { StorePathsDto } from '../shared/contracts/dto/StorePathsDto'
-import type { StoreSelectionDto } from '../shared/contracts/dto/StoreSelectionDto'
-import type { SyncEventDto } from '../shared/contracts/dto/SyncEventDto'
+} from '@/shared/contracts/dto/AccountDto'
+import type { AppStateDto, ViewMode } from '@/shared/contracts/dto/AppStateDto'
+import type { CatalogListingDto } from '@/shared/contracts/dto/CatalogListingDto'
+import type { CatalogPageDto } from '@/shared/contracts/dto/CatalogPageDto'
+import type { ClientUpdateDto } from '@/shared/contracts/dto/ClientUpdateDto'
+import type { LocaleSelectionDto } from '@/shared/contracts/dto/LocaleSelectionDto'
+import type { RegistryResultDto } from '@/shared/contracts/dto/RegistryResultDto'
+import type { RegistryStoreDto } from '@/shared/contracts/dto/RegistryStoreDto'
+import type { StorePathsDto } from '@/shared/contracts/dto/StorePathsDto'
+import type { StoreSelectionDto } from '@/shared/contracts/dto/StoreSelectionDto'
+import type { SyncEventDto } from '@/shared/contracts/dto/SyncEventDto'
 
 /**
  * The bridge, and nothing else.

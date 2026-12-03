@@ -1,4 +1,4 @@
-import type { CredentialRepository } from '../../domain/ports/CredentialRepository'
+import type { CredentialRepository } from '@/domain/ports/CredentialRepository'
 
 /**
  * A client with nowhere to keep a token is a client that is never signed in.

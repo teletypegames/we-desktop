@@ -1,4 +1,4 @@
-import type { Game } from '../models/Game'
+import type { Game } from '@/domain/models/Game'
 
 /** Opening things outside this application: a game, a folder, a page. */
 export interface GameLauncher {

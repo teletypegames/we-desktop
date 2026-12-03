@@ -1,8 +1,8 @@
-import { describeError } from '../../domain/errors/DescribeError'
-import type { BridgeApi } from '../../shared/contracts/BridgeApi'
-import type { CatalogListingDto } from '../../shared/contracts/dto/CatalogListingDto'
-import type { GameDto } from '../../shared/contracts/dto/GameDto'
-import type { AppStore } from '../state/AppStore'
+import { describeError } from '@/domain/errors/DescribeError'
+import type { BridgeApi } from '@/shared/contracts/BridgeApi'
+import type { CatalogListingDto } from '@/shared/contracts/dto/CatalogListingDto'
+import type { GameDto } from '@/shared/contracts/dto/GameDto'
+import type { AppStore } from '@/renderer/state/AppStore'
 
 /**
  * The catalog operations, as the window performs them.

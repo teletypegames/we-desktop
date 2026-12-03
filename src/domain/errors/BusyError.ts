@@ -1,4 +1,4 @@
-import { DomainError } from './DomainError'
+import { DomainError } from '@/domain/errors/DomainError'
 
 /** A second engine call while one is running. The store writes files; two writers race. */
 export class BusyError extends DomainError {

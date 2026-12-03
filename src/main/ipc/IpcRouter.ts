@@ -1,6 +1,6 @@
 import type { IpcMain, IpcMainInvokeEvent } from 'electron'
-import { DomainError } from '../../domain/errors/DomainError'
-import type { IpcChannel } from '../../shared/contracts/IpcChannels'
+import { DomainError } from '@/domain/errors/DomainError'
+import type { IpcChannel } from '@/shared/contracts/IpcChannels'
 
 /** What a channel does with the arguments it was invoked with. */
 export type IpcHandler<TResult> = (...args: readonly unknown[]) => Promise<TResult> | TResult

@@ -1,8 +1,8 @@
-import type { CatalogListing } from '../models/CatalogListing'
-import type { EngineProgressListener } from '../models/EngineProgress'
-import type { InstalledStore } from '../models/InstalledStore'
-import type { SignInPrompt, StoreAccount } from '../models/StoreAccount'
-import type { StorePaths } from '../models/StorePaths'
+import type { CatalogListing } from '@/domain/models/CatalogListing'
+import type { EngineProgressListener } from '@/domain/models/EngineProgress'
+import type { InstalledStore } from '@/domain/models/InstalledStore'
+import type { SignInPrompt, StoreAccount } from '@/domain/models/StoreAccount'
+import type { StorePaths } from '@/domain/models/StorePaths'
 
 /**
  * The store engine, as an interface.

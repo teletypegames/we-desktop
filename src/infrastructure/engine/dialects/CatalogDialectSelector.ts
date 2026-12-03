@@ -1,7 +1,7 @@
-import type { SupportedWarpEngineVersion } from '../../../domain/models/WarpEngineVersion'
-import { AccessAwareCatalogDialect } from './AccessAwareCatalogDialect'
-import type { CatalogDialect } from './CatalogDialect'
-import { SoftwareListCatalogDialect } from './SoftwareListCatalogDialect'
+import type { SupportedWarpEngineVersion } from '@/domain/models/WarpEngineVersion'
+import { AccessAwareCatalogDialect } from '@/infrastructure/engine/dialects/AccessAwareCatalogDialect'
+import type { CatalogDialect } from '@/infrastructure/engine/dialects/CatalogDialect'
+import { SoftwareListCatalogDialect } from '@/infrastructure/engine/dialects/SoftwareListCatalogDialect'
 
 /**
  * Which dialect reads a catalog served by which engine version.

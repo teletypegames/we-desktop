@@ -1,5 +1,5 @@
-import { requireElement, setHidden, setText } from '../dom/Dom'
-import type { AppState } from '../state/AppStore'
+import { requireElement, setHidden, setText } from '@/renderer/dom/Dom'
+import type { AppState } from '@/renderer/state/AppStore'
 
 export interface SignInViewCallbacks {
   readonly onOpenPage: () => void

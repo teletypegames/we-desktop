@@ -1,8 +1,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
-import type { Brand } from '../../domain/models/Brand'
-import type { ClientIdentity } from '../../domain/models/ClientIdentity'
-import { asRecord, readRecord, readString } from '../json/JsonRecord'
+import type { Brand } from '@/domain/models/Brand'
+import type { ClientIdentity } from '@/domain/models/ClientIdentity'
+import { asRecord, readRecord, readString } from '@/infrastructure/json/JsonRecord'
 
 /**
  * What was decided when this package was built.

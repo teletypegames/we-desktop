@@ -1,5 +1,5 @@
-import type { InstalledStore } from '../../domain/models/InstalledStore'
-import type { InstalledStoreDto } from '../../shared/contracts/dto/InstalledStoreDto'
+import type { InstalledStore } from '@/domain/models/InstalledStore'
+import type { InstalledStoreDto } from '@/shared/contracts/dto/InstalledStoreDto'
 
 export class InstalledStoreDtoMapper {
   public toDto (store: InstalledStore): InstalledStoreDto {

@@ -1,7 +1,7 @@
-import type { BridgeApi } from '../../shared/contracts/BridgeApi'
-import type { CatalogPageDto } from '../../shared/contracts/dto/CatalogPageDto'
-import type { SyncEventDto } from '../../shared/contracts/dto/SyncEventDto'
-import type { AppStore } from '../state/AppStore'
+import type { BridgeApi } from '@/shared/contracts/BridgeApi'
+import type { CatalogPageDto } from '@/shared/contracts/dto/CatalogPageDto'
+import type { SyncEventDto } from '@/shared/contracts/dto/SyncEventDto'
+import type { AppStore } from '@/renderer/state/AppStore'
 
 /**
  * The engine's own voice: its log, its progress events, and whether it is busy.

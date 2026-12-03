@@ -1,5 +1,5 @@
-import { describeControl, requireElement, setHidden, setText } from '../dom/Dom'
-import type { AppState } from '../state/AppStore'
+import { describeControl, requireElement, setHidden, setText } from '@/renderer/dom/Dom'
+import type { AppState } from '@/renderer/state/AppStore'
 
 export interface TopBarViewCallbacks {
   readonly onToggleNavigation: () => void

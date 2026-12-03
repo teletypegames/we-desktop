@@ -1,4 +1,4 @@
-import type { HostSpecific } from './HostMachine'
+import type { HostSpecific } from '@/domain/models/HostMachine'
 
 /**
  * How one store behaves: what it offers, where things land, how it talks to the API.

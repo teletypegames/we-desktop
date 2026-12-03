@@ -1,9 +1,9 @@
-import { createElement, describeControl, requireElement, setHidden, setText } from '../dom/Dom'
-import type { InstalledStoreDto } from '../../shared/contracts/dto/InstalledStoreDto'
+import { createElement, describeControl, requireElement, setHidden, setText } from '@/renderer/dom/Dom'
+import type { InstalledStoreDto } from '@/shared/contracts/dto/InstalledStoreDto'
 import {
   buildFilterSections, isEverything, type FilterAxis, type FilterSection
-} from '../state/CatalogFilter'
-import type { AppState } from '../state/AppStore'
+} from '@/renderer/state/CatalogFilter'
+import type { AppState } from '@/renderer/state/AppStore'
 
 export interface SideMenuViewCallbacks {
   readonly onSelectStore: (home: string) => void

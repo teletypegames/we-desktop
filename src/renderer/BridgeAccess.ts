@@ -1,4 +1,4 @@
-import { BRIDGE_GLOBAL_NAME, type BridgeApi } from '../shared/contracts/BridgeApi'
+import { BRIDGE_GLOBAL_NAME, type BridgeApi } from '@/shared/contracts/BridgeApi'
 
 declare global {
   interface Window {

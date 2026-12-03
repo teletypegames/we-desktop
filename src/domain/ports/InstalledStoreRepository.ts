@@ -1,5 +1,5 @@
-import type { EngineProgressListener } from '../models/EngineProgress'
-import type { InstalledStore } from '../models/InstalledStore'
+import type { EngineProgressListener } from '@/domain/models/EngineProgress'
+import type { InstalledStore } from '@/domain/models/InstalledStore'
 
 /** The stores present on this machine, wherever the shell installer would put them. */
 export interface InstalledStoreRepository {

@@ -1,9 +1,9 @@
-import type { GameDto } from '../../shared/contracts/dto/GameDto'
-import type { MessageBundle } from '../../shared/i18n/MessageBundle'
-import { closeDetailsOnOutsideClick, createElement, requireElement } from '../dom/Dom'
-import type { AppState } from '../state/AppStore'
-import { nearEnd, renderListing } from './Listing'
-import type { GameCardView } from './GameCardView'
+import type { GameDto } from '@/shared/contracts/dto/GameDto'
+import type { MessageBundle } from '@/shared/i18n/MessageBundle'
+import { closeDetailsOnOutsideClick, createElement, requireElement } from '@/renderer/dom/Dom'
+import type { AppState } from '@/renderer/state/AppStore'
+import { nearEnd, renderListing } from '@/renderer/views/Listing'
+import type { GameCardView } from '@/renderer/views/GameCardView'
 
 /**
  * The catalog as a flat list of rows instead of a grid of cards.
