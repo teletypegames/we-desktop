@@ -1,3 +1,12 @@
+# WarpEngine Desktop 4.1.0
+
+**Ready for WECP api 9.** The service descriptor (`GET /api/service`) is read whole: the
+catalog API version and every feed the server publishes through, with its audience,
+capabilities and contract version, which api 9 adds. An api 8 server still reads, its
+feeds with no capabilities and no version, so the client works with an engine before
+the change and after it. Unknown feed types and fields are passed over. The log line
+about the server names the WECP api.
+
 # WarpEngine Desktop 4.0.0
 
 **Ready for WarpEngine 6.0.** The asset kind of emulator data is `package` from WECP

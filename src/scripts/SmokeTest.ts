@@ -20,6 +20,7 @@ import { EngineGameMapper } from '@/infrastructure/engine/EngineGameMapper'
 import { PlatformLabels } from '@/infrastructure/engine/PlatformLabels'
 import type { CatalogEntry } from '@/infrastructure/engine/dialects/CatalogDialect'
 import { NativeStoreCatalogGateway } from '@/infrastructure/engine/NativeStoreCatalogGateway'
+import { readServiceDescriptor } from '@/infrastructure/engine/ServiceDescriptorClient'
 import { StoreConfigurationMigrator } from '@/infrastructure/engine/StoreConfigurationMigrator'
 import { StoreConfigurationReader } from '@/infrastructure/engine/StoreConfigurationReader'
 import { VocabularyClient } from '@/infrastructure/engine/VocabularyClient'
@@ -34,6 +35,8 @@ import type { GameDto } from '@/shared/contracts/dto/GameDto'
 import { ENGLISH_MESSAGES } from '@/shared/i18n/EnglishMessages'
 import { HUNGARIAN_MESSAGES } from '@/shared/i18n/HungarianMessages'
 import { LOCALES } from '@/shared/i18n/MessageBundle'
+import type { FeedDescriptor, ServiceDescriptor } from '@/domain/models/ServiceDescriptor'
+import { API_8_DESCRIPTOR, API_9_DESCRIPTOR } from '@/scripts/fixtures/ServiceDescriptorFixtures'
 
 /**
  * Drives the store with no window and no Electron at all.
@@ -79,6 +82,7 @@ class SmokeTest {
     this.checkDownloadOnly()
     this.checkPackageKind()
     this.checkForkOf()
+    this.checkServiceDescriptor()
     await this.checkRegistry()
     await this.checkReleases()
 
@@ -407,6 +411,52 @@ class SmokeTest {
       }
     } catch (error: unknown) {
       this.reportBad('fork of', describeError(error))
+    }
+  }
+
+  /**
+   * The service descriptor's feeds, read from an api 8 and an api 9 server.
+   *
+   * Api 8 states no capabilities and no version, so its feeds must read as none of
+   * either, even the wecp feed that does carry a version. Api 9 states both; an unknown
+   * capability, field or feed type must be passed over rather than fail the descriptor.
+   */
+  private checkServiceDescriptor (): void {
+    try {
+      const baseUrl = 'https://teletypegames.org'
+      const shown = (descriptor: ServiceDescriptor | null): string => descriptor === null
+        ? 'nothing'
+        : `api ${String(descriptor.apiVersion)}: ` + descriptor.feeds.map((feed: FeedDescriptor): string =>
+          `${feed.key}/${feed.type}/${feed.audience ?? '-'}/${feed.capabilities.join('+') || '-'}/${String(feed.version)}`
+        ).join(',')
+
+      const api8 = shown(readServiceDescriptor(API_8_DESCRIPTOR, baseUrl))
+      const api9 = shown(readServiceDescriptor(API_9_DESCRIPTOR, baseUrl))
+      const future = asRecord(API_9_DESCRIPTOR) ?? {}
+      const unknown = shown(readServiceDescriptor({
+        ...future,
+        feeds: [
+          { key: 'wecp', type: 'wecp', audience: 'public', capabilities: ['teleporting', 'dynamic'], version: 9, colour: 'blue' },
+          { key: 'mirror', type: 'mirror', audience: 'public', capabilities: ['receiving', 'static'], version: 3 },
+          { key: 'nameless' },
+          'not a feed'
+        ]
+      }, baseUrl))
+
+      const expected8 = 'api 8: wecp/wecp/-/-/null,c64/directory/-/-/null,c64_disks/directory/-/-/null,' +
+        'plus4/directory/-/-/null,dos/directory/-/-/null,assembly64/assembly64/-/-/null'
+      const expected9 = 'api 9: wecp/wecp/public/dynamic/9,c64/directory/public/static/2,' +
+        'assembly64/assembly64/public/dynamic/1,forks/forks/public/dynamic+pushing+receiving/1,' +
+        'activity_pub/activity_pub/public/dynamic+pushing+receiving/1'
+      const expectedUnknown = 'api 9: wecp/wecp/public/dynamic/9,mirror/mirror/public/static+receiving/3'
+
+      if (api8 === expected8 && api9 === expected9 && unknown === expectedUnknown) {
+        this.reportOk('service descriptor', 'api 8 feeds read with no capabilities or version, api 9 with both; unknown types and fields passed over')
+      } else {
+        this.reportBad('service descriptor', [api8, api9, unknown].join(' | '))
+      }
+    } catch (error: unknown) {
+      this.reportBad('service descriptor', describeError(error))
     }
   }
 

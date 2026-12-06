@@ -115,6 +115,7 @@ src/
   scripts/
     SmokeTest.ts              the second composition root, with no window
     StoreLifecycleTest.ts     the third: adding and removing a store under a temporary root
+    fixtures/                 recorded server answers the smoke test reads (GET /api/service)
 ```
 
 A second `scripts/` sits beside `src/` and is not part of the application: the esbuild

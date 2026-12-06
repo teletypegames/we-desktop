@@ -1,12 +1,18 @@
 import {
-  DEFAULT_SERVICE_DESCRIPTOR, type AuthDescriptor, type DeviceAuthDescriptor,
-  type ServiceDescriptor
+  DEFAULT_SERVICE_DESCRIPTOR, FEED_CAPABILITIES, type AuthDescriptor, type DeviceAuthDescriptor,
+  type FeedCapability, type FeedDescriptor, type ServiceDescriptor
 } from '@/domain/models/ServiceDescriptor'
 import { HttpStatusError } from '@/infrastructure/http/HttpStatusError'
 import type { StoreHttpClient } from '@/infrastructure/http/StoreHttpClient'
-import { asRecord, readBoolean, readNumber, readOptionalString, readRecord } from '@/infrastructure/json/JsonRecord'
+import {
+  asRecord, readBoolean, readNumber, readOptionalString, readRecord, readRecordArray, readStringArray,
+  type JsonRecord
+} from '@/infrastructure/json/JsonRecord'
 
 const SERVICE_PATH = '/api/service'
+
+/** The WECP api from which a feed states its audience, capabilities and version. */
+const FEED_FIELDS_API = 9
 
 /**
  * `GET /api/service`: what this catalog's server is, asked before anything else.
@@ -29,15 +35,8 @@ export class ServiceDescriptorClient {
     const url = `${this.baseUrl}${SERVICE_PATH}`
     try {
       const { json } = await this.http.requestJson(url)
-      const record = asRecord(json)
-      if (record === null) return DEFAULT_SERVICE_DESCRIPTOR
-
-      const descriptor: ServiceDescriptor = {
-        engineVersion: readOptionalString(record, 'version'),
-        catalogGated: readBoolean(readRecord(record, 'catalog') ?? {}, 'gated', false),
-        auth: readAuth(record, this.baseUrl),
-        adminApiVersion: readAdminApiVersion(record)
-      }
+      const descriptor = readServiceDescriptor(json, this.baseUrl)
+      if (descriptor === null) return DEFAULT_SERVICE_DESCRIPTOR
       this.log(describe(descriptor))
       return descriptor
     } catch (error: unknown) {
@@ -51,7 +50,57 @@ export class ServiceDescriptorClient {
   }
 }
 
-function readAuth (record: Readonly<Record<string, unknown>>, baseUrl: string): AuthDescriptor | null {
+/** The descriptor's JSON read into the model, or null where it is not an object at all. */
+export function readServiceDescriptor (json: unknown, baseUrl: string): ServiceDescriptor | null {
+  const record = asRecord(json)
+  if (record === null) return null
+
+  const apiVersion = readApiVersion(record)
+  return {
+    engineVersion: readOptionalString(record, 'version'),
+    catalogGated: readBoolean(readRecord(record, 'catalog') ?? {}, 'gated', false),
+    auth: readAuth(record, baseUrl),
+    adminApiVersion: readAdminApiVersion(record),
+    apiVersion,
+    feeds: readFeeds(record, apiVersion)
+  }
+}
+
+function readApiVersion (record: JsonRecord): number | null {
+  const api = readRecord(record, 'api')
+  if (api === null) return null
+  const version = readNumber(api, 'version', 0)
+  return version > 0 ? version : null
+}
+
+/**
+ * The `feeds` list. Before api 9 a feed carries no audience or capabilities, and only
+ * the wecp feed a version, so none of the three is read from an older server: an api 8
+ * feed reads as no capabilities and no version, whatever it happens to carry.
+ */
+function readFeeds (record: JsonRecord, apiVersion: number | null): readonly FeedDescriptor[] {
+  const stated = apiVersion !== null && apiVersion >= FEED_FIELDS_API
+  return readRecordArray(record, 'feeds').flatMap((feed: JsonRecord): FeedDescriptor[] => {
+    const type = readOptionalString(feed, 'type')
+    if (type === null) return []
+    const version = readNumber(feed, 'version', 0)
+    return [{
+      key: readOptionalString(feed, 'key') ?? type,
+      type,
+      audience: stated ? readOptionalString(feed, 'audience') : null,
+      capabilities: stated ? readCapabilities(feed) : [],
+      version: stated && Number.isInteger(version) && version > 0 ? version : null
+    }]
+  })
+}
+
+/** The known capabilities, in their canonical order; an unknown one is left out. */
+function readCapabilities (feed: JsonRecord): readonly FeedCapability[] {
+  const listed = readStringArray(feed, 'capabilities')
+  return FEED_CAPABILITIES.filter((capability: FeedCapability): boolean => listed.includes(capability))
+}
+
+function readAuth (record: JsonRecord, baseUrl: string): AuthDescriptor | null {
   const auth = readRecord(record, 'auth')
   if (auth === null) return null
 
@@ -75,7 +124,7 @@ function readAuth (record: Readonly<Record<string, unknown>>, baseUrl: string): 
   return { device: descriptor }
 }
 
-function readAdminApiVersion (record: Readonly<Record<string, unknown>>): number | null {
+function readAdminApiVersion (record: JsonRecord): number | null {
   const admin = readRecord(record, 'admin')
   if (admin === null) return null
   const version = readNumber(admin, 'version', 0)
@@ -93,6 +142,7 @@ function describe (descriptor: ServiceDescriptor): string {
   const version = descriptor.engineVersion ?? 'an unnamed version'
   const gated = descriptor.catalogGated ? 'some titles need an entitlement' : 'nothing is gated'
   const auth = descriptor.auth === null ? 'no sign-in' : 'sign-in available'
+  const api = descriptor.apiVersion === null ? '' : ` (WECP api ${String(descriptor.apiVersion)})`
   const admin = descriptor.adminApiVersion === null ? '' : `, Admin API v${String(descriptor.adminApiVersion)} alongside`
-  return `catalog served by WarpEngine ${version} — ${gated}, ${auth}${admin}`
+  return `catalog served by WarpEngine ${version}${api} — ${gated}, ${auth}${admin}`
 }

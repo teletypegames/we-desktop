@@ -21,6 +21,43 @@ export interface ServiceDescriptor {
    * The client administers nothing; this is here so the log can say what it talks to.
    */
   readonly adminApiVersion: number | null
+  /**
+   * The catalog API (WECP) the server speaks, `api.version` in the descriptor, or null
+   * where it does not say. Only the log reads it.
+   */
+  readonly apiVersion: number | null
+  /**
+   * The feeds the server publishes its catalog through: this API, the Directory
+   * shelves, Assembly64, forks, ActivityPub. The client installs from none of them but
+   * its own; the list is carried so the descriptor is read whole and nothing in it is
+   * mistaken for an error.
+   */
+  readonly feeds: readonly FeedDescriptor[]
+}
+
+/** What a feed can do, in the order the server lists them. */
+export const FEED_CAPABILITIES = ['static', 'dynamic', 'pushing', 'receiving'] as const
+
+export type FeedCapability = typeof FEED_CAPABILITIES[number]
+
+/**
+ * One element of the descriptor's `feeds`.
+ *
+ * WECP api 9 gave every feed an audience, its capabilities and the version of its own
+ * contract. An api 8 server sends none of them, which reads as no capabilities and no
+ * version: the feed is there, nothing more is claimed about it. A type or a field this
+ * client does not know is carried as it came or left out, never refused.
+ */
+export interface FeedDescriptor {
+  /** The feed's own name; the type's name unless the server gave it another. */
+  readonly key: string
+  /** `wecp`, `directory`, `assembly64`, `forks`, `activity_pub`, or one added later. */
+  readonly type: string
+  /** Who may read it: `public` in a public descriptor; null before api 9. */
+  readonly audience: string | null
+  readonly capabilities: readonly FeedCapability[]
+  /** The version of the feed's own contract; null before api 9. */
+  readonly version: number | null
 }
 
 export interface AuthDescriptor {
@@ -45,5 +82,7 @@ export const DEFAULT_SERVICE_DESCRIPTOR: ServiceDescriptor = {
   engineVersion: null,
   catalogGated: false,
   auth: null,
-  adminApiVersion: null
+  adminApiVersion: null,
+  apiVersion: null,
+  feeds: []
 }

@@ -66,6 +66,14 @@ work for exactly one shop; this one asks.
 Where the server offers no sign-in — every WarpEngine before 0.5, and any store that
 sells nothing — the window shows none, and behaves exactly as it always did.
 
+The descriptor also names the catalog API (WECP) the server speaks and lists its
+**feeds** — this API, the Directory shelves, Assembly64, forks, ActivityPub. The client
+reads each feed's key, type, audience, capabilities (`static`, `dynamic`, `pushing`,
+`receiving`) and contract version, and installs from none of them but the catalog itself.
+WECP api 8 and api 9 both read: an api 8 server states no audience, capabilities or
+feed version, so its feeds carry none; a feed type or field the client does not know is
+passed over. The log line about the server names the api version.
+
 Where it does:
 
 - the side menu grows an **Account** block: *Sign in…*, and *Sign out* once you are;
