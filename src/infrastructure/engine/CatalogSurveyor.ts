@@ -143,6 +143,7 @@ export class CatalogSurveyor {
         imageUrl: software.imageUrl,
         createdAt: release.createdAt,
         forkOf: software.forkOf,
+        tags: software.tags,
         mode,
         access: entry.access
       })
@@ -192,6 +193,7 @@ function toUnavailable (
     imageUrl: software.imageUrl,
     version: entry.latestRelease?.version ?? '',
     forkOf: software.forkOf,
+    tags: software.tags,
     reason,
     detail
   }

@@ -49,6 +49,7 @@ export const HUNGARIAN_MESSAGES: MessageBundle = {
   catPlatform: 'Platform',
   catMode: 'Fajta',
   catCategory: 'Kategória',
+  tagAll: 'Összes',
   language: 'Nyelv',
   noGames: 'Nincs telepíthető cím a katalógusban.',
   noMatch: 'Ezekkel a szűrőkkel nincs találat.',

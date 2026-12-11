@@ -4,6 +4,7 @@ import {
   asRecord, readOptionalString, readRecord, readString, type JsonRecord
 } from '@/infrastructure/json/JsonRecord'
 import type { CatalogAccess } from '@/domain/models/CatalogAccess'
+import { NO_TAGS, type TagAssignment } from '@/domain/models/CatalogTag'
 import type { ForkParent } from '@/domain/models/ForkParent'
 import type {
   CatalogAsset, CatalogDialect, CatalogEntry, CatalogRelease, CatalogSoftware
@@ -73,7 +74,8 @@ export class SoftwareListCatalogDialect implements CatalogDialect {
       author: readString(software, 'author').trim(),
       category: readCategory(software),
       imageUrl: readOptionalString(software, 'imageUrl'),
-      forkOf: readForkParent(software)
+      forkOf: readForkParent(software),
+      tags: readTags(software)
     }
   }
 
@@ -155,4 +157,23 @@ function readForkParent (software: JsonRecord): ForkParent | null {
   const name = (readOptionalString(forkOf, 'name') ?? '').trim()
   const engine = (readOptionalString(forkOf, 'engine') ?? '').trim()
   return name.length > 0 && engine.length > 0 ? { name, engine } : null
+}
+
+/**
+ * The `tags` block an engine from 11.6 (WECP api 11) sends: tag key → value key.
+ *
+ * Absent on older engines, `{}` on a title with none. A pair whose key or value is not a
+ * non-blank string names nothing the vocabulary could describe and is passed over.
+ */
+function readTags (software: JsonRecord): TagAssignment {
+  const block = readRecord(software, 'tags')
+  if (block === null) return NO_TAGS
+  const tags: Record<string, string> = {}
+  for (const [key, value] of Object.entries(block)) {
+    if (typeof value !== 'string') continue
+    const tag = key.trim()
+    const chosen = value.trim()
+    if (tag.length > 0 && chosen.length > 0) tags[tag] = chosen
+  }
+  return tags
 }

@@ -25,6 +25,23 @@ export interface ForkParentDto {
 }
 
 /**
+ * One named tag a title has set, in the catalog's words.
+ *
+ * The badge shows `badgeLabel`, its tooltip `label: valueLabel`; `badge` is the catalog's
+ * style hint. The positions are the catalog's order, which the badges and the filter keep.
+ */
+export interface GameTagDto {
+  readonly key: string
+  readonly label: string
+  readonly value: string
+  readonly valueLabel: string
+  readonly badgeLabel: string
+  readonly badge: string | null
+  readonly position: number
+  readonly valuePosition: number
+}
+
+/**
  * A catalog entry as the window needs it.
  *
  * Deliberately free of filesystem paths: what to launch is resolved in the main
@@ -50,6 +67,8 @@ export interface GameDto {
   readonly imageUrl: string | null
   /** Null where the title is no fork, or its engine is too old to say. */
   readonly forkOf: ForkParentDto | null
+  /** The named tags the title has set, in the catalog's order; empty where none. */
+  readonly tags: readonly GameTagDto[]
   readonly installed: boolean
   readonly updateAvailable: boolean
   readonly installedVersion: string | null

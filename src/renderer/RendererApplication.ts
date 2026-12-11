@@ -8,7 +8,7 @@ import { EngineStreamController } from '@/renderer/controllers/EngineStreamContr
 import { PreferencesController } from '@/renderer/controllers/PreferencesController'
 import { StoreController } from '@/renderer/controllers/StoreController'
 import { AppStore, VISIBLE_STEP, type AppState } from '@/renderer/state/AppStore'
-import { EVERYTHING, toggleOption, withQuery, type FilterAxis } from '@/renderer/state/CatalogFilter'
+import { EVERYTHING, toggleOption, withQuery, withTag, type FilterAxis } from '@/renderer/state/CatalogFilter'
 import type { SettingsTab } from '@/renderer/state/SettingsTab'
 import { CatalogGridView } from '@/renderer/views/CatalogGridView'
 import { CatalogListView } from '@/renderer/views/CatalogListView'
@@ -85,6 +85,9 @@ export class RendererApplication {
         onRefresh: (): void => { void this.catalog.refresh() },
         onToggleFilter: (axis: FilterAxis, value: string): void => {
           this.store.applyFilter(toggleOption(this.store.readState().filter, axis, value))
+        },
+        onSelectTag: (key: string, value: string | null): void => {
+          this.store.applyFilter(withTag(this.store.readState().filter, key, value))
         },
         onClearFilters: (): void => { this.store.applyFilter(EVERYTHING) },
         onToggleSignedIn: (): void => { void this.accounts.toggleSignedIn() },

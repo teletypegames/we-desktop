@@ -49,6 +49,7 @@ export const ENGLISH_MESSAGES = {
   catPlatform: 'Platform',
   catMode: 'Kind',
   catCategory: 'Category',
+  tagAll: 'All',
   language: 'Language',
   noGames: 'No installable titles in the catalog.',
   noMatch: 'Nothing matches these filters.',

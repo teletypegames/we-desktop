@@ -76,7 +76,7 @@ src/
       StoreStateRepository    state.json → InstalledRecord, and back
       EngineGameMapper        survey entry + installed record + labels → Game
       PlatformLabels, PlatformLabelsClient  what the catalog calls its platforms (GET /api/builds)
-      CatalogVocabulary, VocabularyClient  what the catalog calls its categories (GET /api/software/vocabulary)
+      CatalogVocabulary, VocabularyClient  what the catalog calls its categories and named tags (GET /api/software/vocabulary)
       ServiceDescriptorClient what the catalog's server says it offers (GET /api/service)
       DeviceSignInClient      the device authorization grant, client side
       dialects/               one per WarpEngine version's catalog shape

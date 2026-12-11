@@ -425,6 +425,11 @@ body.nav-closed .side { margin-left: calc(-1 * var(--side-width)); }
   border-color: var(--line);
 }
 .badge-owned { color: var(--accent); border-color: #2f5a49; }
+/* The catalog's named tags. The style hint is the catalog's (`tag-<hint>`); a hint this
+   theme does not know keeps the plain look. */
+.badge-tag { color: var(--ink); }
+.badge-tag.tag-ai { color: var(--warn); border-style: dashed; }
+.badge-tag.tag-hand { color: var(--accent); }
 .version { font-size: 12px; color: var(--ink-dim); margin-left: auto; }
 .fork-of {
   margin: 0;
@@ -720,6 +725,7 @@ body.nav-closed .side { margin-left: calc(-1 * var(--side-width)); }
   min-height: 150px;
 }
 #settings-panel-general { gap: 16px; }
+.filter-select { margin: 0 8px; padding: 4px 8px; font-size: 12px; }
 #settings-panel-general .select { align-self: flex-start; min-width: 120px; }
 /*
  * The two halves of the updates page, each a framed block with its own heading, so the

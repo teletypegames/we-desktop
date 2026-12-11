@@ -226,6 +226,13 @@ Everything that is not a title lives in the **side menu** on the left, and the
   The axes are built from what the catalog actually contains — a platform with no
   titles is not listed, and a choice that disappears under you falls back to
   *Everything* rather than leaving an empty grid.
+- **Named tags** (WarpEngine 11.6, WECP api 11) — such as a catalog's *Origin* or
+  *Content* — get one drop-down each under the filters: *All*, then every value some
+  title carries, with its count. Which tags there are, what they and their values are
+  called and in which order they come is the catalog's vocabulary; the client knows none
+  of them by name. The cards and the list rows show a title's tags as badges (the
+  catalog's short badge text, the full names in the tooltip); the catalog's style hint
+  becomes a `tag-<hint>` class. An older engine has no tags, and nothing is shown.
 - The **footer** holds the **gear**, the version number, **Log** and **Refresh**.
   *Log* opens the store's own output — its words, verbatim — together with the two
   folders everything lands in; off screen until asked for. *Refresh* re-reads the

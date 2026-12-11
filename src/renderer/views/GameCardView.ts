@@ -1,4 +1,4 @@
-import type { GameDto } from '@/shared/contracts/dto/GameDto'
+import type { GameDto, GameTagDto } from '@/shared/contracts/dto/GameDto'
 import type { MessageBundle } from '@/shared/i18n/MessageBundle'
 import { createElement, describeControl } from '@/renderer/dom/Dom'
 import { createIcon } from '@/renderer/dom/Icon'
@@ -76,6 +76,22 @@ export class GameCardView {
       `${game.installedVersion} → ${game.version}`)
     version.title = messages.updateAvailable
     return version
+  }
+
+  /**
+   * One badge per named tag the title has set, in the catalog's order: the short text on
+   * the badge, the tag's and the value's full names in its tooltip. The catalog's style
+   * hint becomes a `tag-<hint>` class, so a theme can colour a kind of tag without the
+   * client knowing which tags a catalog has.
+   */
+  public createTagBadges (game: GameDto): readonly HTMLElement[] {
+    return game.tags.map((tag: GameTagDto): HTMLElement => {
+      const badge = createElement('span', 'badge badge-tag', tag.badgeLabel)
+      const hint = tag.badge === null ? '' : tag.badge.toLowerCase().replace(/[^a-z0-9-]/g, '')
+      if (hint.length > 0) badge.classList.add(`tag-${hint}`)
+      badge.title = `${tag.label}: ${tag.valueLabel}`
+      return badge
+    })
   }
 
   /**
@@ -165,6 +181,7 @@ export class GameCardView {
       meta.appendChild(badge)
     }
     meta.appendChild(createElement('span', 'badge badge-plain', game.platformLabel))
+    for (const badge of this.createTagBadges(game)) meta.appendChild(badge)
     // The price is where the mode badge is rather than down by the button: what a title
     // costs is something a person scans a grid for, and a number that only appears
     // beside a button is a number they have to hunt for card by card.

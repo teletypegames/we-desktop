@@ -1,4 +1,5 @@
 import type { CatalogAccess } from '@/domain/models/CatalogAccess'
+import type { TagAssignment } from '@/domain/models/CatalogTag'
 import type { ForkParent } from '@/domain/models/ForkParent'
 import type { SupportedWarpEngineVersion } from '@/domain/models/WarpEngineVersion'
 
@@ -57,6 +58,8 @@ export interface CatalogSoftware {
   readonly imageUrl: string | null
   /** The title this one was forked from; null where it is no fork or the engine cannot say. */
   readonly forkOf: ForkParent | null
+  /** The named tags the title has set (WECP api 11); empty where none, or the engine cannot say. */
+  readonly tags: TagAssignment
 }
 
 export interface CatalogRelease {

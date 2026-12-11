@@ -1,14 +1,18 @@
 import { createElement, describeControl, requireElement, setHidden, setText } from '@/renderer/dom/Dom'
 import type { InstalledStoreDto } from '@/shared/contracts/dto/InstalledStoreDto'
 import {
-  buildFilterSections, isEverything, type FilterAxis, type FilterSection
+  buildFilterSections, buildTagFilters, isEverything, type FilterAxis, type FilterSection,
+  type TagFilterOption, type TagFilterSection
 } from '@/renderer/state/CatalogFilter'
 import type { AppState } from '@/renderer/state/AppStore'
+import type { MessageBundle } from '@/shared/i18n/MessageBundle'
 
 export interface SideMenuViewCallbacks {
   readonly onSelectStore: (home: string) => void
   readonly onRefresh: () => void
   readonly onToggleFilter: (axis: FilterAxis, value: string) => void
+  /** One named tag narrowed to a value, or back to every title with null. */
+  readonly onSelectTag: (key: string, value: string | null) => void
   readonly onClearFilters: () => void
   /** Sign in when signed out, sign out when signed in: the store knows which. */
   readonly onToggleSignedIn: () => void
@@ -123,6 +127,12 @@ export class SideMenuView {
       block.appendChild(section.exclusive ? this.createList(section) : this.createChips(section))
       nodes.push(block)
     }
+    for (const section of buildTagFilters(state.games, state.filter)) {
+      const block = createElement('div', 'filter-axis')
+      block.appendChild(createElement('div', 'filter-axis-title', section.title))
+      block.appendChild(this.createTagSelect(section, state.messages))
+      nodes.push(block)
+    }
     this.filters.replaceChildren(...nodes)
 
     setText(this.clearFilters, state.messages.clearFilters)
@@ -143,6 +153,31 @@ export class SideMenuView {
       list.appendChild(row)
     }
     return list
+  }
+
+  /**
+   * A named tag is a drop-down: *All*, then the values titles carry, each with its
+   * faceted count. A tag is one choice among several, and the catalog decides how many
+   * there are, so a list that stays one line tall is what keeps the menu readable.
+   */
+  private createTagSelect (section: TagFilterSection, messages: MessageBundle): HTMLElement {
+    const select = createElement('select', 'select filter-select')
+    select.setAttribute('aria-label', section.title)
+    select.appendChild(createElement('option', undefined, messages.tagAll))
+    for (const option of section.options) select.appendChild(this.createTagOption(option))
+    select.selectedIndex = 1 + section.options.findIndex((option: TagFilterOption): boolean =>
+      option.value === section.selected)
+    select.addEventListener('change', (): void => {
+      const chosen = section.options[select.selectedIndex - 1]
+      this.callbacks.onSelectTag(section.key, chosen === undefined ? null : chosen.value)
+    })
+    return select
+  }
+
+  private createTagOption (option: TagFilterOption): HTMLOptionElement {
+    const node = createElement('option', undefined, `${option.label} (${String(option.count)})`)
+    node.value = option.value
+    return node
   }
 
   private createChips (section: FilterSection): HTMLElement {

@@ -51,6 +51,7 @@ export class CatalogListView {
       meta.appendChild(createElement('span', `badge badge-${game.mode}`,
         game.mode === 'web' ? messages.hosted : messages.native))
     }
+    for (const badge of this.cards.createTagBadges(game)) meta.appendChild(badge)
     return meta
   }
 }

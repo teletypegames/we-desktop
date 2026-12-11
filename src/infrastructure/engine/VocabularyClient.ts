@@ -1,7 +1,10 @@
 import { HttpStatusError } from '@/infrastructure/http/HttpStatusError'
 import type { StoreHttpClient } from '@/infrastructure/http/StoreHttpClient'
 import type { StoreFileSystem } from '@/infrastructure/files/StoreFileSystem'
-import { asRecord, readOptionalString, type JsonRecord } from '@/infrastructure/json/JsonRecord'
+import type { TagDefinition, TagValueDefinition } from '@/domain/models/CatalogTag'
+import {
+  asRecord, readNumber, readOptionalString, readRecordArray, type JsonRecord
+} from '@/infrastructure/json/JsonRecord'
 import { CatalogVocabulary, NO_VOCABULARY } from '@/infrastructure/engine/CatalogVocabulary'
 
 const VOCABULARY_PATH = '/api/software/vocabulary'
@@ -49,7 +52,49 @@ export class VocabularyClient {
 function readVocabulary (json: unknown): CatalogVocabulary {
   const record = asRecord(json)
   if (record === null) return NO_VOCABULARY
-  return new CatalogVocabulary(readCategories(record), readVisibleStatuses(record))
+  return new CatalogVocabulary(readCategories(record), readVisibleStatuses(record), readTagDefinitions(record))
+}
+
+/**
+ * The named tags of WarpEngine 11.6, by `position` and then as listed; absent before.
+ *
+ * A tag or value without a key and a label is passed over, and so is a tag left with no
+ * values: nothing a title carries could be described by it. A value with no badge text
+ * shows its full label.
+ */
+function readTagDefinitions (record: JsonRecord): readonly TagDefinition[] {
+  const tags: TagDefinition[] = []
+  for (const entry of sortByPosition(readRecordArray(record, 'tags'))) {
+    const key = readNonBlank(entry, 'key')
+    const label = readNonBlank(entry, 'label')
+    if (key === null || label === null) continue
+    const values = sortByPosition(readRecordArray(entry, 'values'))
+      .map(readTagValue)
+      .filter((value: TagValueDefinition | null): value is TagValueDefinition => value !== null)
+    if (values.length > 0) tags.push({ key, label, values })
+  }
+  return tags
+}
+
+function readTagValue (entry: JsonRecord): TagValueDefinition | null {
+  const key = readNonBlank(entry, 'key')
+  const label = readNonBlank(entry, 'label')
+  if (key === null || label === null) return null
+  return { key, label, badgeLabel: readNonBlank(entry, 'badgeLabel') ?? label, badge: readNonBlank(entry, 'badge') }
+}
+
+function readNonBlank (record: JsonRecord, key: string): string | null {
+  const value = (readOptionalString(record, key) ?? '').trim()
+  return value.length > 0 ? value : null
+}
+
+function sortByPosition (entries: readonly JsonRecord[]): readonly JsonRecord[] {
+  return entries
+    .map((entry: JsonRecord, index: number): readonly [JsonRecord, number, number] =>
+      [entry, readNumber(entry, 'position', Number.MAX_SAFE_INTEGER), index])
+    .sort((left: readonly [JsonRecord, number, number], right: readonly [JsonRecord, number, number]): number =>
+      left[1] - right[1] || left[2] - right[2])
+    .map((item: readonly [JsonRecord, number, number]): JsonRecord => item[0])
 }
 
 function readCategories (record: JsonRecord): Record<string, string> {

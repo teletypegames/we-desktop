@@ -12,10 +12,10 @@ import type { SelectedGame } from '@/domain/models/SelectedGame'
  * would go stale the moment a purchase or a refund happened, and a stale "yes" is the
  * dangerous direction. What is installed stays installed either way.
  *
- * Nor is `category`: it is the catalog's word for the title and is read from the
+ * Nor are `category` and the tags: they are the catalog's words for the title and are read from the
  * catalog each time, so the file keeps the shape the other store clients write.
  */
-export interface InstalledRecord extends Omit<SelectedGame, 'access' | 'category' | 'forkOf'> {
+export interface InstalledRecord extends Omit<SelectedGame, 'access' | 'category' | 'forkOf' | 'tags'> {
   /** The unpacked archive's directory; null for a hosted entry, which has none. */
   readonly payload: string | null
   readonly executable: string | null

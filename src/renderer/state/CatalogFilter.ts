@@ -1,4 +1,4 @@
-import type { GameDto } from '@/shared/contracts/dto/GameDto'
+import type { GameDto, GameTagDto } from '@/shared/contracts/dto/GameDto'
 import type { MessageBundle } from '@/shared/i18n/MessageBundle'
 
 /**
@@ -8,6 +8,11 @@ import type { MessageBundle } from '@/shared/i18n/MessageBundle'
  * a group. The other three are properties of the title and are optional: null means
  * the axis is not narrowing. The axes combine: a filter is the conjunction of all four,
  * so *Installed* and *Plus/4* together show the installed Plus/4 titles.
+ *
+ * `tags` are the catalog's named tags, one choice per tag: tag key → value key, and a
+ * tag that is not in it is not narrowing (*All*). Which tags there are is the catalog's
+ * business, so they are not axes of their own but one map; they combine with the rest
+ * the same way.
  *
  * `query` is not an axis — it has no options to count — but it is part of the filter,
  * so the faceted counts on the chips already say how many titles a click would show
@@ -20,6 +25,8 @@ export interface CatalogFilter {
   readonly platform: string | null
   readonly mode: string | null
   readonly category: string | null
+  /** The chosen value per named tag; a tag missing here shows every title. */
+  readonly tags: Readonly<Record<string, string>>
   /** Matched against the title and the name; the empty string is not narrowing. */
   readonly query: string
 }
@@ -46,13 +53,35 @@ export interface FilterSection {
   readonly options: readonly FilterOption[]
 }
 
-export const EVERYTHING: CatalogFilter = { group: 'all', platform: null, mode: null, category: null, query: '' }
+/** One value of a named tag, with how many titles choosing it would show. */
+export interface TagFilterOption {
+  readonly value: string
+  readonly label: string
+  readonly count: number
+}
+
+/**
+ * One named tag as drawn: a choice between *All* and the values titles carry.
+ *
+ * `selected` is the chosen value, or null for *All*. The options are the values that
+ * occur in the catalog, in the catalog's order.
+ */
+export interface TagFilterSection {
+  readonly key: string
+  readonly title: string
+  readonly selected: string | null
+  readonly options: readonly TagFilterOption[]
+}
+
+export const EVERYTHING: CatalogFilter = {
+  group: 'all', platform: null, mode: null, category: null, tags: {}, query: ''
+}
 
 const GROUPS = ['all', 'installed', 'updates', 'available', 'owned', 'purchasable', 'unsupported'] as const
 
 export function isEverything (filter: CatalogFilter): boolean {
   return filter.group === 'all' && filter.platform === null && filter.mode === null &&
-    filter.category === null && filter.query === ''
+    filter.category === null && Object.keys(filter.tags).length === 0 && filter.query === ''
 }
 
 export function matchesFilter (game: GameDto, filter: CatalogFilter): boolean {
@@ -62,6 +91,7 @@ export function matchesFilter (game: GameDto, filter: CatalogFilter): boolean {
   // sends none, and counting it as native would put a C64 `package` under "native".
   if (filter.mode !== null && !(game.installable && game.mode === filter.mode)) return false
   if (filter.category !== null && game.category !== filter.category) return false
+  if (!matchesTags(game, filter.tags)) return false
   if (!matchesQuery(game, filter.query)) return false
   return true
 }
@@ -69,6 +99,49 @@ export function matchesFilter (game: GameDto, filter: CatalogFilter): boolean {
 /** The filter with the search box's text; the axes stand. */
 export function withQuery (filter: CatalogFilter, query: string): CatalogFilter {
   return { ...filter, query }
+}
+
+/**
+ * The filter with one named tag narrowed to a value, or back to *All* with null; the
+ * other tags and the axes stand.
+ */
+export function withTag (filter: CatalogFilter, key: string, value: string | null): CatalogFilter {
+  const others = Object.entries(filter.tags).filter(([tag]: readonly [string, string]): boolean => tag !== key)
+  return { ...filter, tags: Object.fromEntries(value === null ? others : [...others, [key, value]]) }
+}
+
+/**
+ * One section per named tag that any title carries, in the catalog's order.
+ *
+ * The counts are faceted like the chips': how many titles a value would show given
+ * everything else the filter says. Only values some title carries are offered — a value
+ * nothing has would be a choice that empties the grid.
+ */
+export function buildTagFilters (games: readonly GameDto[], filter: CatalogFilter): readonly TagFilterSection[] {
+  const tags = new Map<string, { readonly tag: GameTagDto, readonly values: Map<string, GameTagDto> }>()
+  for (const game of games) {
+    for (const tag of game.tags) {
+      const known = tags.get(tag.key) ?? { tag, values: new Map<string, GameTagDto>() }
+      if (!known.values.has(tag.value)) known.values.set(tag.value, tag)
+      tags.set(tag.key, known)
+    }
+  }
+  return [...tags.values()]
+    .sort((left: { readonly tag: GameTagDto }, right: { readonly tag: GameTagDto }): number =>
+      left.tag.position - right.tag.position)
+    .map(({ tag, values }: { readonly tag: GameTagDto, readonly values: Map<string, GameTagDto> }): TagFilterSection => ({
+      key: tag.key,
+      title: tag.label,
+      selected: filter.tags[tag.key] ?? null,
+      options: [...values.values()]
+        .sort((left: GameTagDto, right: GameTagDto): number => left.valuePosition - right.valuePosition)
+        .map((value: GameTagDto): TagFilterOption => ({
+          value: value.value,
+          label: value.valueLabel,
+          count: games.filter((game: GameDto): boolean =>
+            matchesFilter(game, withTag(filter, tag.key, value.value))).length
+        }))
+    }))
 }
 
 /**
@@ -185,6 +258,7 @@ export function resolveFilter (filter: CatalogFilter, games: readonly GameDto[])
     category: filter.category !== null && has((game: GameDto): boolean => game.category === filter.category)
       ? filter.category
       : null,
+    tags: resolveTags(filter.tags, games),
     // Typed text is never stale: a search that matches nothing is what the person
     // asked for, and the empty grid says so rather than the text vanishing.
     query: filter.query
@@ -194,7 +268,26 @@ export function resolveFilter (filter: CatalogFilter, games: readonly GameDto[])
 
 function isSameFilter (left: CatalogFilter, right: CatalogFilter): boolean {
   return left.group === right.group && left.platform === right.platform &&
-    left.mode === right.mode && left.category === right.category && left.query === right.query
+    left.mode === right.mode && left.category === right.category && left.tags === right.tags &&
+    left.query === right.query
+}
+
+/** The chosen tags that some title still carries; the same object when all of them are. */
+function resolveTags (
+  tags: Readonly<Record<string, string>>,
+  games: readonly GameDto[]
+): Readonly<Record<string, string>> {
+  const kept = Object.entries(tags).filter(([key, value]: readonly [string, string]): boolean =>
+    games.some((game: GameDto): boolean => hasTag(game, key, value)))
+  return kept.length === Object.keys(tags).length ? tags : Object.fromEntries(kept)
+}
+
+function matchesTags (game: GameDto, tags: Readonly<Record<string, string>>): boolean {
+  return Object.entries(tags).every(([key, value]: readonly [string, string]): boolean => hasTag(game, key, value))
+}
+
+function hasTag (game: GameDto, key: string, value: string): boolean {
+  return game.tags.some((tag: GameTagDto): boolean => tag.key === key && tag.value === value)
 }
 
 /**

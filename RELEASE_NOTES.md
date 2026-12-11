@@ -1,3 +1,13 @@
+# WarpEngine Desktop 4.2.0
+
+**Named tags (WECP api 11).** A catalog served by WarpEngine 11.6 names tags such as
+*Origin* or *Content* in its vocabulary and sets them on its titles. The cards and the
+list rows show a title's tags as badges — the catalog's short badge text, with the tag's
+and the value's full names in the tooltip — in the catalog's order, and each tag gets a
+drop-down under the filters: *All*, then the values titles carry, with their counts. The
+client hardcodes no tag: everything comes from `GET /api/software/vocabulary`. An older
+engine sends no tags, and nothing changes there.
+
 # WarpEngine Desktop 4.1.0
 
 **Ready for WECP api 9.** The service descriptor (`GET /api/service`) is read whole: the

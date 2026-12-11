@@ -1,4 +1,5 @@
 import type { CatalogAccess } from '@/domain/models/CatalogAccess'
+import type { TagAssignment } from '@/domain/models/CatalogTag'
 import type { ForkParent } from '@/domain/models/ForkParent'
 import type { UnavailableReason } from '@/domain/models/Game'
 
@@ -34,6 +35,8 @@ export interface SelectedGame {
   readonly createdAt: string | null
   /** The title this one was forked from, or null. */
   readonly forkOf: ForkParent | null
+  /** The named tags the title has set; empty where none. */
+  readonly tags: TagAssignment
   /** `app` for a native archive, `web` for a hosted page. */
   readonly mode: string
   /** What the catalog says about getting it; null from an engine that cannot say. */
@@ -58,6 +61,7 @@ export interface UnavailableEntry {
   readonly imageUrl: string | null
   readonly version: string
   readonly forkOf: ForkParent | null
+  readonly tags: TagAssignment
   readonly reason: UnavailableReason
   /** The sentence behind the code, for a tooltip or the log. */
   readonly detail: string

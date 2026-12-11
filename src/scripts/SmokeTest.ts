@@ -31,7 +31,10 @@ import { FileSystemInstalledStoreRepository } from '@/infrastructure/repositorie
 import { ClientNotPublishedError } from '@/domain/errors/ClientNotPublishedError'
 import { CatalogClientReleaseGateway, UnpublishedClientReleaseGateway } from '@/infrastructure/repositories/CatalogClientReleaseGateway'
 import { HttpStoreRegistryRepository } from '@/infrastructure/repositories/HttpStoreRegistryRepository'
-import type { GameDto } from '@/shared/contracts/dto/GameDto'
+import type { GameDto, GameTagDto } from '@/shared/contracts/dto/GameDto'
+import {
+  buildTagFilters, EVERYTHING, isEverything, matchesFilter, resolveFilter, withTag, type TagFilterSection
+} from '@/renderer/state/CatalogFilter'
 import { ENGLISH_MESSAGES } from '@/shared/i18n/EnglishMessages'
 import { HUNGARIAN_MESSAGES } from '@/shared/i18n/HungarianMessages'
 import { LOCALES } from '@/shared/i18n/MessageBundle'
@@ -82,6 +85,7 @@ class SmokeTest {
     this.checkDownloadOnly()
     this.checkPackageKind()
     this.checkForkOf()
+    await this.checkTags()
     this.checkServiceDescriptor()
     await this.checkRegistry()
     await this.checkReleases()
@@ -260,7 +264,7 @@ class SmokeTest {
       const configPath = path.join(home, 'config.json')
       const release = { version: '0.7.0', createdAt: null, assets: [{ kind: 'win_x86', path: 'we-dos-0.7.0-win-x86.zip', launch: true }] }
       const entries: CatalogEntry[] = [{
-        software: { name: 'we-dos', title: 'WEDOS', platform: 'dos', status: 'released', description: '', author: '', category: 'tool', imageUrl: null, forkOf: null },
+        software: { name: 'we-dos', title: 'WEDOS', platform: 'dos', status: 'released', description: '', author: '', category: 'tool', imageUrl: null, forkOf: null, tags: {} },
         access: null,
         latestRelease: release,
         releaseCandidates: [release]
@@ -306,7 +310,7 @@ class SmokeTest {
       const dialect = new AccessAwareCatalogDialect('1.7')
       const release = { version: '0.1.0', createdAt: null, assets: dialect.readAssets(record) }
       const entries: CatalogEntry[] = [{
-        software: { name: 'c64tui', title: 'c64tui', platform: 'golang', status: 'development', description: '', author: '', category: 'tool', imageUrl: null, forkOf: null },
+        software: { name: 'c64tui', title: 'c64tui', platform: 'golang', status: 'development', description: '', author: '', category: 'tool', imageUrl: null, forkOf: null, tags: {} },
         access: null,
         latestRelease: release,
         releaseCandidates: [release]
@@ -346,7 +350,7 @@ class SmokeTest {
           const record = { assets: [{ kind: assetKind, path: '/file/blessingofra/2.2.0/blessingofra-2.2.0.prg', launch: true }] }
           const release = { version: '2.2.0', createdAt: null, assets: dialect.readAssets(record) }
           const entries: CatalogEntry[] = [{
-            software: { name: 'blessingofra', title: 'Blessing of Ra', platform: 'c64', status: 'released', description: '', author: '', category: null, imageUrl: null, forkOf: null },
+            software: { name: 'blessingofra', title: 'Blessing of Ra', platform: 'c64', status: 'released', description: '', author: '', category: null, imageUrl: null, forkOf: null, tags: {} },
             access: null,
             latestRelease: release,
             releaseCandidates: [release]
@@ -397,7 +401,7 @@ class SmokeTest {
       const shown = entries.map((entry: CatalogEntry): string => {
         const game = engineMapper.toUnavailableGame({
           name: entry.software.name, title: entry.software.title, platform: entry.software.platform,
-          description: '', author: '', category: null, imageUrl: null, version: '', forkOf: entry.software.forkOf,
+          description: '', author: '', category: null, imageUrl: null, version: '', forkOf: entry.software.forkOf, tags: {},
           reason: 'noAsset', detail: '', access: null
         }, labels, vocabulary)
         const forkOf = this.gameMapper.toDto(game, '').forkOf
@@ -411,6 +415,112 @@ class SmokeTest {
       }
     } catch (error: unknown) {
       this.reportBad('fork of', describeError(error))
+    }
+  }
+
+  /**
+   * The named tags of WECP api 11, from the catalog and the vocabulary to the filter.
+   *
+   * The vocabulary is served here out of order, so the badges must come back in its
+   * `position` order; a value with no badge text shows its label. A title's unknown tag
+   * or value is left out, a catalog without `tags` (api < 11) and a vocabulary without
+   * them both read as no tags. The filter offers one choice per tag with the values that
+   * occur, narrows by it, and drops a choice no title carries any more.
+   */
+  private async checkTags (): Promise<void> {
+    const vocabularyJson = {
+      api: 11,
+      categories: [],
+      tags: [
+        { key: 'content', label: 'Content', position: 2, values: [
+          { key: 'handwritten', label: 'Handwritten content', badgeLabel: 'Handmade', abbr: 'HAND', badge: 'hand', position: 3, count: 1 },
+          { key: 'ai_assisted', label: 'AI-assisted content', badgeLabel: 'AI-assisted', abbr: 'AIA', badge: 'ai', position: 2, count: 1 }
+        ] },
+        { key: 'origin', label: 'Origin', position: 1, values: [
+          { key: 'original', label: 'Original idea', badgeLabel: 'Original', abbr: 'ORIG', badge: null, position: 1, count: 2 },
+          { key: 'adaptation', label: 'Adaptation', position: 2, count: 1 }
+        ] },
+        { key: 'empty', label: 'Empty', position: 3, values: [] }
+      ]
+    }
+    const server = http.createServer((_request: http.IncomingMessage, response: http.ServerResponse): void => {
+      response.setHeader('Content-Type', 'application/json')
+      response.end(JSON.stringify(vocabularyJson))
+    })
+    await new Promise<void>((resolve: () => void): void => { server.listen(0, '127.0.0.1', resolve) })
+    const address = server.address()
+    const port = typeof address === 'object' && address !== null ? address.port : 0
+    const home = fs.mkdtempSync(path.join(os.tmpdir(), 'warp-smoke-tags-'))
+    try {
+      const log = (line: string): void => { void line }
+      const files = new StoreFileSystem('tags-store', log)
+      const configPath = path.join(home, 'config.json')
+      fs.writeFileSync(configPath, JSON.stringify({ store: { id: 'tags', base_url: `http://127.0.0.1:${String(port)}` } }))
+      const configuration = new StoreConfigurationReader(files).readConfiguration(configPath)
+      const vocabulary = await new VocabularyClient(
+        new CatalogClient(configuration, files, path.join(home, 'catalog.json'), log).http,
+        configuration.store.baseUrl, files, path.join(home, 'vocabulary.json'), log).fetchVocabulary()
+
+      const software = (name: string, tags: unknown): unknown => ({
+        software: { name, title: name, platform: 'tic80', status: 'released', tags },
+        releases: []
+      })
+      const entries = new AccessAwareCatalogDialect('1.7').listEntries({
+        api: 11,
+        softwares: [
+          software('alpha', { content: 'ai_assisted', origin: 'original' }),
+          software('bravo', { origin: 'adaptation', content: 'handwritten', unknown: 'x', empty: 7 }),
+          software('charlie', { origin: 'original', content: 'nonsense' }),
+          software('delta', {}),
+          { software: { name: 'echo', title: 'echo', platform: 'tic80', status: 'released' }, releases: [] }
+        ]
+      })
+      const engineMapper = new EngineGameMapper()
+      const labels = new PlatformLabels({})
+      const toDto = (entry: CatalogEntry, words: CatalogVocabulary): GameDto => this.gameMapper.toDto(
+        engineMapper.toUnavailableGame({
+          name: entry.software.name, title: entry.software.title, platform: entry.software.platform,
+          description: '', author: '', category: null, imageUrl: null, version: '', forkOf: null,
+          tags: entry.software.tags, reason: 'noAsset', detail: '', access: null
+        }, labels, words), '')
+      const games = entries.map((entry: CatalogEntry): GameDto => toDto(entry, vocabulary))
+      const describe = (game: GameDto): string => game.tags.map((tag: GameTagDto): string =>
+        `${tag.badgeLabel}[${tag.badge ?? '-'}](${tag.label}: ${tag.valueLabel})`).join('+') || '-'
+      const badges = games.map(describe).join(' | ')
+      const old = entries.map((entry: CatalogEntry): string => describe(toDto(entry, new CatalogVocabulary({})))).join(',')
+
+      const sections = (filter: typeof EVERYTHING): string => buildTagFilters(games, filter)
+        .map((section: TagFilterSection): string => `${section.title}=${section.selected ?? 'all'}:` +
+          section.options.map((option: { readonly label: string, readonly count: number }): string =>
+            `${option.label}/${String(option.count)}`).join(',')).join(' ')
+      const original = withTag(EVERYTHING, 'origin', 'original')
+      const shown = (filter: typeof EVERYTHING): string => games
+        .filter((game: GameDto): boolean => matchesFilter(game, filter))
+        .map((game: GameDto): string => game.name).join(',')
+      const narrowed = shown(original)
+      const both = shown(withTag(original, 'content', 'ai_assisted'))
+      const cleared = isEverything(withTag(original, 'origin', null))
+      const stale = resolveFilter(withTag(EVERYTHING, 'content', 'ai_generated'), games).tags['content'] ?? 'dropped'
+      const kept = resolveFilter(original, games) === original
+
+      const expected = 'Original[-](Origin: Original idea)+AI-assisted[ai](Content: AI-assisted content) | ' +
+        'Adaptation[-](Origin: Adaptation)+Handmade[hand](Content: Handwritten content) | ' +
+        'Original[-](Origin: Original idea) | - | -'
+      const expectedSections = 'Origin=all:Original idea/2,Adaptation/1 Content=all:AI-assisted content/1,Handwritten content/1'
+      const expectedNarrowed = 'Origin=original:Original idea/2,Adaptation/1 Content=all:AI-assisted content/1,Handwritten content/0'
+      if (badges === expected && old === '-,-,-,-,-' && sections(EVERYTHING) === expectedSections &&
+        sections(original) === expectedNarrowed && narrowed === 'alpha,charlie' && both === 'alpha' &&
+        cleared && stale === 'dropped' && kept) {
+        this.reportOk('tags', 'badges in vocabulary order, unknown and old-engine tags none, filter narrows and resolves')
+      } else {
+        this.reportBad('tags', `badges ${badges}; old ${old}; sections ${sections(EVERYTHING)} / ${sections(original)}; ` +
+          `narrowed ${narrowed}; both ${both}; cleared ${String(cleared)}; stale ${stale}; kept ${String(kept)}`)
+      }
+    } catch (error: unknown) {
+      this.reportBad('tags', describeError(error))
+    } finally {
+      server.close()
+      fs.rmSync(home, { recursive: true, force: true })
     }
   }
 
