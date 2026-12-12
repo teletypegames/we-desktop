@@ -1,3 +1,15 @@
+# WarpEngine Desktop 4.3.0
+
+**The catalog decides what a store lists (WECP api 12).** The client no longer counts on
+a catalog having a status or a category: it asks the catalog with `audience=clients`, and
+the catalog applies the rule its owner set for stores. A store's config can name its own
+`catalog.allow` / `catalog.deny` lists (`tag:value`, passed on unread) instead. A catalog
+on WarpEngine 12 is not filtered by status here at all, so a branded store on a catalog
+with no statuses lists every title it gets. An older engine works as before: the
+statuses its vocabulary marks visible, else released and archived.
+
+Tag badges show the tag's abbreviation, with the full name in the tooltip.
+
 # WarpEngine Desktop 4.2.0
 
 **Named tags (WECP api 11).** A catalog served by WarpEngine 11.6 names tags such as

@@ -156,8 +156,25 @@ export class CatalogClient {
     const ownerId = this.configuration.catalog.ownerId
     return this.resolveApiUrl('catalog', {
       ...(ownerId === null ? {} : { owner_id: String(ownerId) }),
+      ...this.listingRule(),
       page: String(page)
     })
+  }
+
+  /**
+   * The store's listing rule as query parameters: its own `allow` / `deny` lists, else
+   * the audience it names. An engine before WECP api 12 ignores them, and the surveyor
+   * filters by status there instead.
+   */
+  private listingRule (): Readonly<Record<string, string>> {
+    const { allow, deny, audience } = this.configuration.catalog
+    if (allow.length > 0 || deny.length > 0) {
+      return {
+        ...(allow.length > 0 ? { allow: allow.join(',') } : {}),
+        ...(deny.length > 0 ? { deny: deny.join(',') } : {})
+      }
+    }
+    return audience === null ? {} : { audience }
   }
 
   private async readPage (url: string): Promise<{ record: JsonRecord, headers: Readonly<Record<string, string>> }> {

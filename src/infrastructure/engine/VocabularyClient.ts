@@ -15,7 +15,8 @@ const VOCABULARY_PATH = '/api/software/vocabulary'
  * A 404 is an older engine and not an error: the words stay as they are. Any other
  * failure falls back to the cached copy, then to no vocabulary at all — a filter chip
  * that says `puzzle` instead of *Puzzle* is not worth failing a listing over, and the
- * statuses then fall back to released and archived.
+ * statuses then fall back to released and archived. A vocabulary with `audiences`
+ * (WECP api 12) says the catalog applies the store's listing rule itself.
  *
  * The cache holds the response as it came, so the copy read offline is read by the same
  * code. A cache written before 3.2.0 is the bare category labels, and still reads.
@@ -52,7 +53,8 @@ export class VocabularyClient {
 function readVocabulary (json: unknown): CatalogVocabulary {
   const record = asRecord(json)
   if (record === null) return NO_VOCABULARY
-  return new CatalogVocabulary(readCategories(record), readVisibleStatuses(record), readTagDefinitions(record))
+  return new CatalogVocabulary(
+    readCategories(record), readVisibleStatuses(record), readTagDefinitions(record), asRecord(record['audiences']) !== null)
 }
 
 /**

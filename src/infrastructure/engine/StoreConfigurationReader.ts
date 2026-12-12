@@ -91,7 +91,12 @@ function readCatalog (record: JsonRecord): CatalogConfiguration {
   const defaults = DEFAULT_STORE_CONFIGURATION.catalog
   const statuses = readStringArray(record, 'statuses')
   const ownerId = record['owner_id']
+  const audience = record['audience']
   return {
+    // A missing key asks for the clients audience; an explicit null asks for none.
+    audience: audience === undefined ? defaults.audience : (typeof audience === 'string' && audience.trim().length > 0 ? audience.trim() : null),
+    allow: readStringArray(record, 'allow'),
+    deny: readStringArray(record, 'deny'),
     // An explicit empty list means "every status", so only a missing key leaves the
     // choice to the catalog.
     statuses: record['statuses'] === undefined || record['statuses'] === null ? defaults.statuses : statuses,

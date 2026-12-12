@@ -57,8 +57,21 @@ export interface InstallConfiguration {
 
 export interface CatalogConfiguration {
   /**
-   * The catalog statuses to list. Null leaves it to the catalog, whose vocabulary marks
-   * the statuses a store lists by default; an empty list means every status.
+   * The catalog's listing rule to ask for (`?audience=`, WECP api 12): `clients` lists
+   * what the catalog lets its stores list. Null asks for none. The store counts on no
+   * status or category — another catalog may have neither.
+   */
+  readonly audience: string | null
+  /**
+   * The store's own `tag:value` lists, passed to the catalog unread (`?allow=`, `?deny=`)
+   * in place of the audience.
+   */
+  readonly allow: readonly string[]
+  readonly deny: readonly string[]
+  /**
+   * The catalog statuses to list, filtered here. Null leaves it to the catalog: its
+   * listing rule from WECP api 12, the statuses its vocabulary marks visible before;
+   * an empty list means every status.
    */
   readonly statuses: readonly string[] | null
   readonly ownerId: number | null
@@ -123,6 +136,9 @@ export const DEFAULT_STORE_CONFIGURATION: StoreConfiguration = {
     }
   },
   catalog: {
+    audience: 'clients',
+    allow: [],
+    deny: [],
     statuses: null,
     ownerId: null,
     only: [],

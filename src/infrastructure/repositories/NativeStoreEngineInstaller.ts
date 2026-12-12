@@ -54,8 +54,8 @@ export class NativeStoreEngineInstaller implements StoreEngineInstaller {
    * Everything absent from this falls to the engine's defaults, which is most of it. The
    * subfolder is named after the store so two stores on one machine cannot reach into
    * each other's files — it is the prune boundary, so it has to be the store's own.
-   * No status list: which statuses a store lists is the catalog's to say, in its
-   * vocabulary, and a list written here would outvote it for good.
+   * No listing rule and no status list: what a store lists is the catalog's to say (its
+   * clients audience, the default), and a list written here would outvote it for good.
    */
   private buildConfig (store: RegistryStore, storeId: string): Record<string, unknown> {
     return {

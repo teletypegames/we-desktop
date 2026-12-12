@@ -19,7 +19,8 @@ export class CatalogVocabulary {
   public constructor (
     private readonly categories: Readonly<Record<string, string>>,
     private readonly visibleStatuses: readonly string[] | null = null,
-    private readonly tags: readonly TagDefinition[] = []
+    private readonly tags: readonly TagDefinition[] = [],
+    private readonly listsByRule: boolean = false
   ) {}
 
   public describeCategory (key: string): string {
@@ -56,11 +57,15 @@ export class CatalogVocabulary {
   }
 
   /**
-   * The statuses to list: the config's own choice if it made one, else the catalog's,
-   * else released and archived — what the engine listed before catalogs could say.
+   * The statuses to filter by here: the config's own choice if it made one; none on a
+   * catalog that applies its own listing rule (WECP api 12, whose vocabulary has
+   * `audiences`), which may have no status at all; else the ones the vocabulary marks
+   * visible, else released and archived — what the engine listed before catalogs could say.
    */
   public resolveStatuses (configured: readonly string[] | null): readonly string[] {
-    return configured ?? this.visibleStatuses ?? FALLBACK_STATUSES
+    if (configured !== null) return configured
+    if (this.listsByRule) return []
+    return this.visibleStatuses ?? FALLBACK_STATUSES
   }
 }
 

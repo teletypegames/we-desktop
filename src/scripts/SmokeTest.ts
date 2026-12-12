@@ -81,6 +81,7 @@ class SmokeTest {
     this.checkBrand()
     await this.checkPaging()
     await this.checkStatuses()
+    await this.checkListingRule()
     this.checkPlatforms()
     this.checkDownloadOnly()
     this.checkPackageKind()
@@ -174,6 +175,67 @@ class SmokeTest {
       }
     } catch (error: unknown) {
       this.reportBad('paging', describeError(error))
+    } finally {
+      server.close()
+      fs.rmSync(home, { recursive: true, force: true })
+    }
+  }
+
+  /**
+   * The listing rule is the catalog's (WECP api 12), and the store counts on no status.
+   *
+   * The catalog is asked with `audience=clients` by default and with the store's own
+   * `allow` / `deny` when the config names them; a vocabulary with `audiences` and no
+   * statuses at all leaves nothing to filter here, so a catalog without the status tag
+   * lists every title it sends.
+   */
+  private async checkListingRule (): Promise<void> {
+    const queries: string[] = []
+    const server = http.createServer((request: http.IncomingMessage, response: http.ServerResponse): void => {
+      const url = new URL(request.url ?? '/', 'http://127.0.0.1')
+      response.setHeader('Content-Type', 'application/json')
+      response.setHeader('WarpEngine-Version', '12.0.0')
+      if (url.pathname.endsWith('/vocabulary')) {
+        response.end(JSON.stringify({ api: 12, statuses: [], categories: [], tags: [], audiences: { clients: { allow: [], deny: [] } } }))
+        return
+      }
+      queries.push([ 'audience', 'allow', 'deny' ].map((key: string): string => `${key}=${url.searchParams.get(key) ?? ''}`).join('&'))
+      response.end(JSON.stringify({
+        api: 12, page: 1, perPage: 50, total: 1, totalPages: 1, nextPage: null,
+        softwares: [ { software: { name: 'bare', title: 'Bare', platform: 'tic80', status: null, category: null }, releases: [] } ]
+      }))
+    })
+    await new Promise<void>((resolve: () => void): void => { server.listen(0, '127.0.0.1', resolve) })
+    const address = server.address()
+    const port = typeof address === 'object' && address !== null ? address.port : 0
+    const home = fs.mkdtempSync(path.join(os.tmpdir(), 'warp-smoke-listing-'))
+    try {
+      const logged: string[] = []
+      const log = (line: string): void => { logged.push(line) }
+      const files = new StoreFileSystem('listing-store', log)
+      const configPath = path.join(home, 'config.json')
+      const baseUrl = `http://127.0.0.1:${String(port)}`
+      const read = (catalog: Record<string, unknown> | null): ReturnType<StoreConfigurationReader['readConfiguration']> => {
+        fs.writeFileSync(configPath, JSON.stringify({ store: { id: 'listing', base_url: baseUrl }, ...(catalog === null ? {} : { catalog }) }))
+        return new StoreConfigurationReader(files).readConfiguration(configPath)
+      }
+
+      const configuration = read(null)
+      const client = new CatalogClient(configuration, files, path.join(home, 'catalog.json'), log)
+      await client.fetchCatalog()
+      await new CatalogClient(read({ allow: [ 'category:game' ], deny: [ 'status:demo' ] }), files, path.join(home, 'catalog.json'), log).fetchCatalog()
+      await new CatalogClient(read({ audience: null }), files, path.join(home, 'catalog.json'), log).fetchCatalog()
+      const vocabulary = await new VocabularyClient(client.http, baseUrl, files, path.join(home, 'vocabulary.json'), log).fetchVocabulary()
+      const statuses = vocabulary.resolveStatuses(configuration.catalog.statuses)
+
+      const expected = [ 'audience=clients&allow=&deny=', 'audience=&allow=category:game&deny=status:demo', 'audience=&allow=&deny=' ]
+      if (queries.join(' | ') === expected.join(' | ') && statuses.length === 0) {
+        this.reportOk('listing', 'audience=clients by default, own allow/deny instead, no status filter on api 12')
+      } else {
+        this.reportBad('listing', `queries ${queries.join(' | ')}; statuses ${statuses.join(',')}`)
+      }
+    } catch (error: unknown) {
+      this.reportBad('listing', describeError(error))
     } finally {
       server.close()
       fs.rmSync(home, { recursive: true, force: true })
