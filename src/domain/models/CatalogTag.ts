@@ -12,7 +12,7 @@ export interface TagValueDefinition {
   readonly key: string
   /** The full name — "AI-assisted content". */
   readonly label: string
-  /** The short text for a badge — "AI-assisted"; the full name where the catalog gives none. */
+  /** The text on a badge: the catalog's abbreviation — "AI/H"; its badge label, then the full name, where it gives none. */
   readonly badgeLabel: string
   /** A style hint ("ai", "hand"), or null where the catalog gives none. */
   readonly badge: string | null

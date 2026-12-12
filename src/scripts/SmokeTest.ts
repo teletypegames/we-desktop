@@ -422,7 +422,7 @@ class SmokeTest {
    * The named tags of WECP api 11, from the catalog and the vocabulary to the filter.
    *
    * The vocabulary is served here out of order, so the badges must come back in its
-   * `position` order; a value with no badge text shows its label. A title's unknown tag
+   * `position` order; a badge shows the value's abbreviation, else its badge label, else its label. A title's unknown tag
    * or value is left out, a catalog without `tags` (api < 11) and a vocabulary without
    * them both read as no tags. The filter offers one choice per tag with the values that
    * occur, narrows by it, and drops a choice no title carries any more.
@@ -433,7 +433,7 @@ class SmokeTest {
       categories: [],
       tags: [
         { key: 'content', label: 'Content', position: 2, values: [
-          { key: 'handwritten', label: 'Handwritten content', badgeLabel: 'Handmade', abbr: 'HAND', badge: 'hand', position: 3, count: 1 },
+          { key: 'handwritten', label: 'Handwritten content', badgeLabel: 'Handmade', badge: 'hand', position: 3, count: 1 },
           { key: 'ai_assisted', label: 'AI-assisted content', badgeLabel: 'AI-assisted', abbr: 'AIA', badge: 'ai', position: 2, count: 1 }
         ] },
         { key: 'origin', label: 'Origin', position: 1, values: [
@@ -503,9 +503,9 @@ class SmokeTest {
       const stale = resolveFilter(withTag(EVERYTHING, 'content', 'ai_generated'), games).tags['content'] ?? 'dropped'
       const kept = resolveFilter(original, games) === original
 
-      const expected = 'Original[-](Origin: Original idea)+AI-assisted[ai](Content: AI-assisted content) | ' +
+      const expected = 'ORIG[-](Origin: Original idea)+AIA[ai](Content: AI-assisted content) | ' +
         'Adaptation[-](Origin: Adaptation)+Handmade[hand](Content: Handwritten content) | ' +
-        'Original[-](Origin: Original idea) | - | -'
+        'ORIG[-](Origin: Original idea) | - | -'
       const expectedSections = 'Origin=all:Original idea/2,Adaptation/1 Content=all:AI-assisted content/1,Handwritten content/1'
       const expectedNarrowed = 'Origin=original:Original idea/2,Adaptation/1 Content=all:AI-assisted content/1,Handwritten content/0'
       if (badges === expected && old === '-,-,-,-,-' && sections(EVERYTHING) === expectedSections &&

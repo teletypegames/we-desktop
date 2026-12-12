@@ -27,7 +27,7 @@ export interface ForkParentDto {
 /**
  * One named tag a title has set, in the catalog's words.
  *
- * The badge shows `badgeLabel`, its tooltip `label: valueLabel`; `badge` is the catalog's
+ * The badge shows `badgeLabel` (the catalog's abbreviation where it gives one), its tooltip `label: valueLabel`; `badge` is the catalog's
  * style hint. The positions are the catalog's order, which the badges and the filter keep.
  */
 export interface GameTagDto {

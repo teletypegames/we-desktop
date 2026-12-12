@@ -80,7 +80,7 @@ function readTagValue (entry: JsonRecord): TagValueDefinition | null {
   const key = readNonBlank(entry, 'key')
   const label = readNonBlank(entry, 'label')
   if (key === null || label === null) return null
-  return { key, label, badgeLabel: readNonBlank(entry, 'badgeLabel') ?? label, badge: readNonBlank(entry, 'badge') }
+  return { key, label, badgeLabel: readNonBlank(entry, 'abbr') ?? readNonBlank(entry, 'badgeLabel') ?? label, badge: readNonBlank(entry, 'badge') }
 }
 
 function readNonBlank (record: JsonRecord, key: string): string | null {
