@@ -67,7 +67,7 @@ function writeIco (pngs, target) {
     offset += data.length
   })
 
-  fs.writeFileSync(target, Buffer.concat([header, directory, ...pngs.map((p) => p.data)]))
+  fs.writeFileSync(target, Buffer.concat([header, directory, ...pngs.map((png) => png.data)]))
 }
 
 function buildIco () {
